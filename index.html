@@ -30,9 +30,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 a{color:var(--ink);text-decoration:none}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
-nav div{max-width:1024px;margin:auto;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px}
+nav div{max-width:1180px;margin:auto;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:14px}
 .logo{font-family:var(--brand);font-size:24px;font-weight:600;letter-spacing:-.03em}
-nav span a{margin-left:22px;color:var(--mute)}
+nav span a{margin-left:30px;color:var(--mute)}
 nav span a:hover{color:var(--ink)}
 .btn{display:inline-block;background:var(--btn);color:var(--btnink)!important;border-radius:980px;padding:13px 26px;font-size:17px;font-weight:500;border:0;cursor:pointer;font-family:inherit;text-align:center}
 .btn.o{background:none;color:var(--ink)!important;border:1px solid var(--line)}
@@ -168,29 +168,251 @@ nav span a[aria-current]{color:var(--ink)}
 </head>
 <body>
 <nav><div><a class="logo" href="/" aria-label="iCita, inicio"><img src="/logo.svg" alt="iCita" width="82" height="30"></a><span><a href="/" aria-current="page">Home</a><a href="/producto">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/por-que-icita">Por qué iCita</a><a href="/precios">Precios</a><a href="/preguntas">Preguntas</a><a class="btn" href="/precios">Contratar</a></span></div></nav>
-<header class="hero" id="inicio">
-  <h1>iCita no platica.<span class="h1b">iCita hace que lleguen y paguen, sin que tú contestes.</span></h1>
-  <p class="lead">La agenda de citas en línea que hace que tus clientes reserven solos 24/7, paguen al agendar y no falten: cobros con tarjeta, recordatorios por WhatsApp y panel financiero para un buen control de tus ingresos.</p>
-  <div class="cta-row"><a class="btn" href="#precios">Ver precios</a><a class="btn o" href="#video">Ver el video</a></div>
-  <div class="demo" aria-label="Demostración interactiva">
-    <div class="panel">
-      <div class="chat">
-        <div class="who">WhatsApp · Consultorio Aurora</div>
-        <div class="bubble">Hola Mariana, te esperamos mañana a las 10:30 am. ¿Confirmas tu cita?</div>
-        <div class="qr" role="group" aria-label="Responder al recordatorio">
-          <button data-s="ok" aria-pressed="true">Confirmar</button>
-          <button data-s="re" aria-pressed="false">Reprogramar</button>
-          <button data-s="no" aria-pressed="false">Cancelar</button>
-        </div>
-      </div>
-    </div>
-    <div class="panel state" aria-live="polite">
-      <small>Tu agenda, al instante</small>
-      <div class="chip"><span class="dot" id="dot"></span><span id="st">Cita confirmada</span></div>
-      <p id="msg">Mañana, 10:30 am. El espacio queda reservado y el cobro está listo.</p>
+<style>
+#hx{--hx-wa:#25d366;--hx-wal:#e7f6dc;--hx-pine:#0c2e22;--hx-gold:#e8c46a;--hx-coral:#ff6a4d;--hx-emer:#0f6b4a;--hx-blush:#ffe6dc;--hx-mint:#e7f7ee;position:relative;padding:0!important;margin:0;max-width:none;background:none;color:#111;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:left}
+#hx *{box-sizing:border-box;min-width:0}
+#hx .hx-mos{display:grid;grid-template-columns:1.15fr 1fr 1.55fr 1fr 1.2fr;grid-template-rows:310px 310px;height:620px}
+#hx .hx-rail{display:contents}
+#hx .hx-t{position:relative;overflow:hidden;display:grid;place-items:center;padding:18px}
+#hx .hx-t::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.18),transparent 60%);pointer-events:none}
+#hx .hx-tA{background:linear-gradient(160deg,#ff8a5c,var(--hx-coral) 55%,#f2533a);grid-column:1;grid-row:1/3}
+#hx .hx-tB{background:linear-gradient(150deg,#13865c,var(--hx-emer));grid-column:2;grid-row:1;padding-top:56px}
+#hx .hx-tD{background:linear-gradient(150deg,#3ee07f,var(--hx-wa));grid-column:2;grid-row:2}
+#hx .hx-tC{background:var(--hx-blush);grid-column:4;grid-row:1}
+#hx .hx-tE{background:#111;color:#fff;grid-column:4;grid-row:2}
+#hx .hx-tF{background:var(--hx-mint);grid-column:5;grid-row:1/3}
+#hx .hx-tX{background:radial-gradient(90% 60% at 50% 0%,#14513b,var(--hx-pine) 70%);color:#fff;grid-column:3;grid-row:1/3;text-align:center;padding:36px 28px;align-content:center}
+#hx .hx-tX::after{display:none}
+#hx .hx-tX>div{position:relative;z-index:1}
+#hx .hx-fl{animation:hxfl 7s ease-in-out infinite}
+#hx .hx-d2{animation-delay:-2.3s}#hx .hx-d3{animation-delay:-4.6s}
+@keyframes hxfl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-.6deg)}}
+#hx.hx-paused *,#hx.hx-paused *::before,#hx.hx-paused *::after{animation-play-state:paused!important}
+#hx .hx-card{background:#fff;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.14);padding:14px 16px;color:#111}
+#hx .hx-m{color:#6b6b6b;font-size:12px;font-weight:600;display:block;line-height:1.4}
+#hx .hx-chk{width:62px;height:62px;border-radius:50%;background:var(--hx-wa);display:grid;place-items:center;margin:0 auto 10px}
+#hx .hx-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px;text-decoration:none;min-height:48px;white-space:nowrap;transition:transform .2s;margin:0}
+#hx .hx-btn:hover{transform:translateY(-2px)}
+#hx .hx-btn.hx-gold{background:var(--hx-gold);color:#111}
+#hx .hx-btn.hx-line{box-shadow:inset 0 0 0 1.5px #fff;color:#fff;background:transparent}
+#hx .hx-h1{font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:0;font-size:clamp(42px,4.4vw,64px);max-width:none;color:#fff}
+#hx .hx-lead{font-size:clamp(16px,1.35vw,19px);color:#d3e6dc;margin:14px auto 10px;max-width:24em;line-height:1.5}
+#hx .hx-gift{font-size:14px;color:var(--hx-gold);margin:0 auto 22px;max-width:28em;line-height:1.45}
+#hx .hx-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#hx .hx-xmas{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(232,196,106,.5);color:var(--hx-gold);border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;margin-bottom:18px}
+#hx .hx-snow{position:absolute;inset:0;pointer-events:none;z-index:0}
+#hx .hx-snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.28;animation:hxsn linear infinite}
+@keyframes hxsn{to{transform:translate(var(--dx),640px)}}
+/* teléfono */
+#hx .hx-phone{width:min(220px,92%);background:#111;border-radius:32px;padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+#hx .hx-screen{background:#fff;border-radius:24px;height:390px;padding:18px 12px 12px;position:relative;overflow:hidden;font-size:13px;line-height:1.35}
+#hx .hx-notch{width:62px;height:6px;border-radius:9px;background:#111;margin:-8px auto 10px}
+#hx .hx-biz{position:absolute;left:12px;right:12px;top:22px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:12.5px;line-height:1.15}
+#hx .hx-biz i{width:26px;height:26px;border-radius:8px;background:var(--hx-coral);display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800;flex:0 0 26px}
+#hx .hx-biz small{font-weight:500;color:#777;font-size:11px}
+#hx .hx-scr{position:absolute;left:12px;right:12px;top:74px;bottom:12px;opacity:0;transform:translateX(16px);transition:opacity .45s,transform .45s}
+#hx .hx-scr.hx-on{opacity:1;transform:none}
+#hx .hx-svc{font-size:11px;font-weight:700;background:#f4f4f4;border-radius:8px;padding:5px 8px;margin-bottom:8px}
+#hx .hx-mhead{font-size:12px;font-weight:700;margin-bottom:4px}
+#hx .hx-mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:10px;text-align:center}
+#hx .hx-mgrid b{font-size:9px;color:#888;font-weight:600}
+#hx .hx-mgrid span{border-radius:6px;padding:4px 0;color:#bbb}
+#hx .hx-mgrid span.hx-av{background:#efefef;color:#111;font-weight:600}
+#hx .hx-mgrid span.hx-on{background:#111;color:#fff}
+#hx .hx-slots{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px;opacity:0;transition:opacity .4s}
+#hx .hx-slots.hx-on{opacity:1}
+#hx .hx-slots span{border:1px solid #e3e3e3;border-radius:8px;text-align:center;padding:5px 0;font-size:11px;font-weight:600;transition:.3s}
+#hx .hx-slots span.hx-on{background:var(--hx-wa);border-color:var(--hx-wa);color:#fff}
+#hx .hx-lbl{display:block;font-size:10px;font-weight:600;color:#555;margin-bottom:6px}
+#hx .hx-inp{display:block;border:1px solid #dcdcdc;border-radius:8px;padding:5px 8px;font-size:12px;color:#111;min-height:26px;margin-top:2px;font-weight:500;white-space:nowrap;overflow:hidden}
+#hx .hx-inp.hx-cur::after{content:"|";animation:hxbl 1s steps(1) infinite;color:#999}
+@keyframes hxbl{50%{opacity:0}}
+#hx .hx-pay{margin-top:8px;border-radius:12px;background:#111;color:#fff;text-align:center;padding:9px;font-weight:700;transition:.3s}
+#hx .hx-pay.hx-prs{transform:scale(.96);background:var(--hx-wa)}
+#hx .hx-done{display:grid;place-items:center;text-align:center}
+/* pago */
+#hx .hx-cap{position:absolute;left:18px;right:18px;top:16px;font-weight:700;font-size:14px;color:#fff;letter-spacing:-.01em;z-index:1}
+#hx .hx-payf{width:min(225px,100%);padding:12px 14px;position:relative}
+#hx .hx-pfrow{display:flex;justify-content:space-between;align-items:center;font-size:11px;white-space:nowrap;margin:6px 0 8px;padding-bottom:6px;border-bottom:1px solid #eee;gap:6px}
+#hx .hx-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#hx .hx-payf .hx-pay{margin-top:4px;padding:8px;font-size:13px}
+#hx .hx-paid{position:absolute;inset:0;border-radius:18px;background:#fff;display:grid;place-items:center;text-align:center;opacity:0;transition:opacity .4s;padding:14px}
+#hx .hx-paid.hx-on{opacity:1}
+/* whatsapp */
+#hx .hx-wa{width:min(238px,100%);padding:12px}
+#hx .hx-who{font-size:11px;color:#6b6b6b;margin-bottom:6px;font-weight:600;display:flex;justify-content:space-between;gap:6px}
+#hx .hx-bub{background:var(--hx-wal);border-radius:14px 14px 14px 4px;padding:9px 11px;font-size:12.5px;line-height:1.35}
+#hx .hx-qr{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+#hx .hx-qr i{font-style:normal;text-align:center;font-size:12px;font-weight:600;border:1px solid #d9d9d9;border-radius:10px;padding:5px 8px;color:#0a7d3e;background:#fff;transition:.3s}
+#hx .hx-qr i.hx-on{background:#111;color:#fff;border-color:#111}
+#hx .hx-st{margin-top:8px;font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center;min-height:18px}
+#hx .hx-st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#25d366);flex:0 0 9px}
+/* recepcionista */
+#hx .hx-rc{width:min(230px,100%)}
+#hx .hx-rc h3{margin:6px 0 4px;font-size:17px;letter-spacing:-.02em;line-height:1.2;color:#111}
+#hx .hx-rc p{margin:0;font-size:13px;color:#555;line-height:1.4}
+#hx .hx-tasks{display:grid;gap:5px;margin-top:10px}
+#hx .hx-tasks span{font-size:12px;font-weight:600;display:flex;gap:6px;align-items:center}
+#hx .hx-tasks span::before{content:"✓";color:#fff;background:var(--hx-wa);border-radius:50%;width:16px;height:16px;display:grid;place-items:center;font-size:10px;flex:0 0 16px}
+#hx .hx-tasks span.hx-no::before{content:"✕";background:#d9d9d9;color:#666}
+#hx .hx-tasks span.hx-no{color:#999;text-decoration:line-through}
+/* 24/7 */
+#hx .hx-night{text-align:center}
+#hx .hx-big{font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:1}
+#hx .hx-night p{margin:6px 0 12px;color:#bbb;font-weight:600;font-size:14px;line-height:1.4}
+#hx .hx-ntf{background:#1f1f1f;border:1px solid #333;border-radius:14px;padding:9px 12px;text-align:left;font-size:12px;transform:translateY(16px);opacity:0;transition:.5s;line-height:1.4}
+#hx .hx-ntf.hx-on{transform:none;opacity:1}
+#hx .hx-ntf b{display:block;font-size:13px;color:#fff}
+/* panel */
+#hx .hx-pn{width:min(250px,100%)}
+#hx .hx-tot{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+#hx .hx-split{display:flex;height:10px;border-radius:9px;overflow:hidden;margin:10px 0 6px;background:#eee}
+#hx .hx-split i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+#hx .hx-leg{display:flex;justify-content:space-between;font-size:12px;font-weight:600;gap:6px}
+#hx .hx-leg span{display:flex;gap:5px;align-items:center;white-space:nowrap}
+#hx .hx-leg span::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+#hx .hx-sv{display:grid;gap:7px;margin-top:12px}
+#hx .hx-sv div{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr) 20px;gap:8px;align-items:center;font-size:12px;font-weight:600}
+#hx .hx-sv i{display:block;height:8px;border-radius:5px;background:#111;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+#hx .hx-sv div:first-child i{background:var(--hx-wa)}
+#hx .hx-sv b{text-align:right;font-variant-numeric:tabular-nums}
+#hx .hx-tag{display:inline-block;font-size:11px;font-weight:700;background:#111;color:#fff;border-radius:99px;padding:3px 9px}
+/* pausa y carrusel */
+#hx .hx-pause{position:absolute;right:14px;bottom:14px;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+#hx .hx-pause svg{display:block}
+#hx .hx-nav{display:none}
+@media(prefers-reduced-motion:reduce){#hx .hx-fl,#hx .hx-snow i{animation:none}#hx .hx-snow{display:none}}
+@media(max-width:1000px){
+ #hx .hx-mos{display:block;height:auto}
+ #hx .hx-tX{padding:52px 20px 44px}
+ #hx .hx-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px max(5vw,16px) 8px;background:var(--hx-pine);scrollbar-width:none}
+ #hx .hx-rail::-webkit-scrollbar{display:none}
+ #hx .hx-rail .hx-t{flex:0 0 min(84%,330px);height:450px;border-radius:22px;scroll-snap-align:center;grid-column:auto;grid-row:auto}
+ #hx .hx-nav{display:flex;justify-content:center;gap:10px;background:var(--hx-pine);padding:4px 0 18px}
+ #hx .hx-nav button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:18px;cursor:pointer}
+ #hx .hx-pause{top:14px;bottom:auto}
+}
+</style>
+<section id="hx" aria-label="iCita: agenda de citas en línea">
+<div class="hx-mos">
+  <div class="hx-t hx-tX">
+    <div class="hx-snow" id="hxSnow"></div>
+    <div>
+      <div class="hx-xmas" id="hxXmas"><svg width="14" height="14" viewBox="0 0 24 24" fill="#e8c46a" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Esta Navidad, haz más inteligente tu negocio</div>
+      <h1 class="hx-h1">iCita no platica.</h1>
+      <p class="hx-lead">La agenda de citas en línea que hace que tus clientes reserven solos, paguen al agendar y no falten.</p>
+      <p class="hx-gift" id="hxGift">Regálate la seguridad de que tus pacientes llegan, y regálales agendar 24/7 y pagar con tarjeta.</p>
+      <div class="hx-row"><a class="hx-btn hx-gold" href="#precios">Ver precios</a><a class="hx-btn hx-line" href="#video">Ver cómo funciona</a></div>
     </div>
   </div>
-</header><section class="alt" id="video">
+  <div class="hx-rail" id="hxRail">
+    <div class="hx-t hx-tA">
+      <div class="hx-phone hx-fl"><div class="hx-screen">
+        <div class="hx-notch"></div>
+        <div class="hx-biz"><i>FP</i><span>Franquicias Podologs<br><small>Sucursal CDMX</small></span></div>
+        <div class="hx-scr hx-on" id="hxS1">
+          <div class="hx-svc">Quiropodia · 45 min · $450</div>
+          <div class="hx-mhead">diciembre 2026</div>
+          <div class="hx-mgrid" id="hxMg"></div>
+          <div class="hx-slots" id="hxSl"><span>10:00</span><span>10:30</span><span>11:00</span><span>12:30</span></div>
+        </div>
+        <div class="hx-scr" id="hxS2">
+          <div class="hx-svc">Miércoles 16 dic · 10:30 am</div>
+          <span class="hx-lbl">Tu nombre<span class="hx-inp" id="hxFN"></span></span>
+          <span class="hx-lbl">Teléfono<span class="hx-inp" id="hxFP"></span></span>
+          <span class="hx-lbl">Email<span class="hx-inp" id="hxFE"></span></span>
+          <span class="hx-lbl">Notas<span class="hx-inp" id="hxFT"></span></span>
+          <div class="hx-pay" id="hxRsv">Reservar</div>
+        </div>
+        <div class="hx-scr hx-done" id="hxS3"><div><div class="hx-chk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div><b style="font-size:16px">¡Cita reservada!</b><p style="margin:6px 0 0;color:#666;font-size:12px">Wendy Woo · Mié 16 dic, 10:30 am<br><b style="color:#111">Pagado con tarjeta · $450</b><br>Te llegará la confirmación por WhatsApp</p></div></div>
+      </div></div>
+    </div>
+    <div class="hx-t hx-tB">
+      <span class="hx-cap">Paga con tarjeta al agendar</span>
+      <div class="hx-card hx-payf hx-fl hx-d2"><span class="hx-m">Pago seguro</span>
+        <div class="hx-pfrow"><span>Quiropodia · 45 min</span><b>$450 MXN</b></div>
+        <span class="hx-lbl">Número de tarjeta<span class="hx-inp" id="hxCN"></span></span>
+        <div class="hx-two"><span class="hx-lbl">Vence<span class="hx-inp" id="hxCX"></span></span><span class="hx-lbl">CVC<span class="hx-inp" id="hxCC"></span></span></div>
+        <div class="hx-pay" id="hxCPay">Pagar ahora</div>
+        <div class="hx-paid" id="hxPaid"><div><div class="hx-chk" style="width:46px;height:46px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div><b>Pagado con tarjeta</b><p style="margin:4px 0 0;font-size:12px;color:#666">$450 MXN · Wendy Woo</p></div></div>
+      </div>
+    </div>
+    <div class="hx-t hx-tD">
+      <div class="hx-card hx-wa hx-fl"><div class="hx-who"><span>WhatsApp · Franquicias Podologs</span><span>9:00</span></div>
+        <div class="hx-bub">Hola Wendy Woo, te esperamos mañana a las 10:30 am. ¿Confirmas tu cita?</div>
+        <div class="hx-qr" id="hxQr"><i>Confirmar</i><i>Reprogramar</i><i>Cancelar</i></div>
+        <div class="hx-st" id="hxSt">Cita confirmada</div></div>
+    </div>
+    <div class="hx-t hx-tC">
+      <div class="hx-card hx-rc hx-fl hx-d3"><span class="hx-m">Tu recepcionista</span><h3>No pierde su chamba: la hace más fácil</h3><p>Ya no contesta mensajes todo el día.</p>
+        <div class="hx-tasks"><span class="hx-no">Llamar para confirmar citas</span><span>Atender a tus pacientes</span><span>Vigilar la agenda del día</span></div></div>
+    </div>
+    <div class="hx-t hx-tE">
+      <div class="hx-night"><div class="hx-big">24/7</div><p>Tus pacientes agendan<br>mientras tú descansas</p>
+        <div class="hx-ntf" id="hxNtf"><b>Nueva cita · 2:14 am</b>Wendy Woo · Jueves 17, 11:00 · Pagada</div></div>
+    </div>
+    <div class="hx-t hx-tF">
+      <div class="hx-card hx-pn hx-fl hx-d2"><div style="display:flex;justify-content:space-between;align-items:center"><span class="hx-m">Tu panel · Hoy</span><span class="hx-tag">En vivo</span></div>
+        <div class="hx-tot" id="hxTot">$12,850</div><span class="hx-m">vendido en 14 citas</span>
+        <div class="hx-split"><i id="hxBarCard" style="background:#111"></i><i id="hxBarCash" style="background:#25d366"></i></div>
+        <div class="hx-leg"><span style="--c:#111">Tarjeta $9,350</span><span style="--c:#25d366">Efectivo $3,500</span></div>
+        <span class="hx-m" style="margin-top:6px;font-weight:500">El efectivo lo registra tu recepción con un toque.</span>
+        <span class="hx-m" style="margin-top:12px">Servicios más pedidos</span>
+        <div class="hx-sv" id="hxSv"><div>Quiropodia<i data-w="100"></i><b>6</b></div><div>Uña enterrada<i data-w="67"></i><b>4</b></div><div>Pie diabético<i data-w="50"></i><b>3</b></div><div>Plantillas<i data-w="17"></i><b>1</b></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hx-nav"><button type="button" id="hxPrev" aria-label="Anterior">‹</button><button type="button" id="hxNext" aria-label="Siguiente">›</button></div>
+</div>
+<button type="button" class="hx-pause" id="hxPause" aria-label="Pausar animaciones"><svg width="14" height="14" viewBox="0 0 14 14" fill="#fff" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button>
+</section>
+<script>
+(function(){
+var R=document.getElementById('hx');if(!R)return;
+var $=function(i){return document.getElementById(i)};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,paused=false;
+/* Navidad: del 1 de diciembre al 6 de enero */
+var now=new Date(),mo=now.getMonth(),dy=now.getDate(),xmas=mo===11||(mo===0&&dy<=6);
+if(!xmas){$('hxXmas').style.display='none';$('hxGift').style.display='none';$('hxSnow').style.display='none'}
+else if(!reduce){var h='';for(var i=0;i<34;i++){var s=2+Math.random()*3;h+='<i style="left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(8+Math.random()*10)+'s;animation-delay:'+(-Math.random()*18)+'s;--dx:'+(Math.random()*60-30)+'px"></i>'}$('hxSnow').innerHTML=h}
+/* pausa */
+var pb=$('hxPause'),PAUSE='<svg width="14" height="14" viewBox="0 0 14 14" fill="#fff" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>',PLAY='<svg width="14" height="14" viewBox="0 0 14 14" fill="#fff" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>';
+if(reduce)pb.style.display='none';
+pb.addEventListener('click',function(){paused=!paused;R.classList.toggle('hx-paused',paused);pb.innerHTML=paused?PLAY:PAUSE;pb.setAttribute('aria-label',paused?'Reanudar animaciones':'Pausar animaciones')});
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var wait=async function(ms){await sleep(ms);while(paused)await sleep(250)};
+/* carrusel en celular */
+var rail=$('hxRail');function go(d){var w=rail.querySelector('.hx-t').offsetWidth+12;rail.scrollBy({left:d*w,behavior:'smooth'})}
+$('hxPrev').addEventListener('click',function(){go(-1)});$('hxNext').addEventListener('click',function(){go(1)});
+rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});rail.tabIndex=0;
+/* calendario */
+var mg=$('hxMg'),h2=['L','M','M','J','V','S','D'].map(function(d){return '<b>'+d+'</b>'}).join('')+'<span></span>';
+for(var d=1;d<=31;d++){var dow=(d+1)%7;h2+='<span class="'+(d>=10&&dow!==0?'hx-av':'')+'" data-d="'+d+'">'+d+'</span>'}mg.innerHTML=h2;
+var d16=mg.querySelector('[data-d="16"]'),sl=$('hxSl'),slots=[].slice.call(sl.children);
+var scr=function(n){['hxS1','hxS2','hxS3'].forEach(function(id,k){$(id).classList.toggle('hx-on',k===n)})};
+async function type(el,t,ms){el.classList.add('hx-cur');el.textContent='';for(var i=0;i<t.length;i++){el.textContent+=t[i];await wait(ms)}el.classList.remove('hx-cur')}
+var F=['hxFN','hxFP','hxFE','hxFT','hxCN','hxCX','hxCC'];
+function reset(){scr(0);d16.classList.remove('hx-on');sl.classList.remove('hx-on');slots.forEach(function(x){x.classList.remove('hx-on')});F.forEach(function(i){$(i).textContent=''});$('hxRsv').classList.remove('hx-prs');$('hxCPay').classList.remove('hx-prs');$('hxPaid').classList.remove('hx-on')}
+function final(){d16.classList.add('hx-on');sl.classList.add('hx-on');slots[1].classList.add('hx-on');$('hxCN').textContent='4242 4242 4242 4242';$('hxCX').textContent='12/29';$('hxCC').textContent='•••';$('hxPaid').classList.add('hx-on');scr(2)}
+async function loop(){for(;;){reset();await wait(900);d16.classList.add('hx-on');await wait(500);sl.classList.add('hx-on');await wait(700);slots[1].classList.add('hx-on');await wait(800);scr(1);await wait(500);
+ await type($('hxFN'),'Wendy Woo',70);await type($('hxFP'),'55 1122 3344',45);await type($('hxFE'),'correo@ejemplo.com',35);await type($('hxFT'),'Quiropodia',50);await wait(300);$('hxRsv').classList.add('hx-prs');await wait(500);
+ await type($('hxCN'),'4242 4242 4242 4242',35);await type($('hxCX'),'12/29',70);await type($('hxCC'),'•••',110);await wait(300);$('hxCPay').classList.add('hx-prs');await wait(600);$('hxPaid').classList.add('hx-on');await wait(500);scr(2);await wait(4200)}}
+if(reduce)final();else loop();
+/* whatsapp */
+var qr=[].slice.call($('hxQr').children),st=$('hxSt'),S=[['Cita confirmada','#25d366'],['Reprogramada al jueves 17, 11:00','#e0a100'],['Cancelada · el horario se liberó','#999']],k=0;
+function wa(){if(paused)return;qr.forEach(function(b,i){b.classList.toggle('hx-on',i===k)});st.textContent=S[k][0];st.style.setProperty('--c',S[k][1]);k=(k+1)%3}
+wa();if(!reduce)setInterval(wa,2600);
+/* 24/7 */
+var ntf=$('hxNtf');function night(){if(paused)return;ntf.classList.remove('hx-on');setTimeout(function(){ntf.classList.add('hx-on')},400)}night();if(!reduce)setInterval(night,5200);
+/* panel */
+var tot=$('hxTot'),T=12850;
+function panel(){if(paused)return;$('hxBarCard').style.width='0';$('hxBarCash').style.width='0';[].forEach.call(document.querySelectorAll('#hxSv i'),function(i){i.style.width='0'});
+ setTimeout(function(){var t0=performance.now();if(!reduce){(function step(t){var p=Math.min(1,(t-t0)/1400);tot.textContent='$'+Math.round(T*(1-Math.pow(1-p,3))).toLocaleString('es-MX');if(p<1)requestAnimationFrame(step)})(t0)}
+ $('hxBarCard').style.width='72.8%';$('hxBarCash').style.width='27.2%';[].forEach.call(document.querySelectorAll('#hxSv i'),function(i){i.style.width=i.dataset.w+'%'})},120)}
+panel();if(!reduce)setInterval(panel,9000);
+})();
+</script>
+<section class="alt" id="video">
   <div class="wrap">
     <h2>Míralo funcionando.</h2>
     <p class="sub">Un recorrido corto por iCita, de la reserva al cobro. <a href="/video" style="text-decoration:underline">Verlo en su propia página</a>.</p>

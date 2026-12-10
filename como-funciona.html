@@ -148,17 +148,228 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 </head>
 <body>
 <nav><div><a class="logo" href="/" aria-label="iCita, inicio"><img src="/logo.svg" alt="iCita" width="82" height="30"></a><span><a href="/">Home</a><a href="/producto">Producto</a><a href="/como-funciona" aria-current="page">Cómo funciona</a><a href="/por-que-icita">Por qué iCita</a><a href="/precios">Precios</a><a href="/preguntas">Preguntas</a><a class="btn" href="/precios">Contratar</a></span></div></nav>
-<section id="como-funciona">
-  <div class="wrap">
-    <h1 class="pt">Así de simple.</h1>
-    <p class="sub">Tres pasos y tu agenda trabaja sola.</p>
-    <div class="grid">
-      <div class="tile"><div class="num">1</div><h3>Eliges tu plan</h3><p>Pagas con tarjeta en línea y te contactamos para arrancar.</p></div>
-      <div class="tile"><div class="num">2</div><h3>Lo configuramos por ti</h3><p>Instalamos tu sistema con tus horarios y tu logo. El plazo estimado es de 7 días hábiles.</p></div>
-      <div class="tile"><div class="num">3</div><h3>Tus clientes reservan</h3><p>Reciben confirmaciones y recordatorios por WhatsApp, y tú ves todo en tu panel.</p></div>
-    </div>
+<style>
+.wrap{max-width:1180px}.fcols,.copy{max-width:1180px}
+.cf-gold{background:#ffd23f!important;color:#111!important;font-weight:600}
+.cf-wa{background:#25d366!important;color:#06361c!important;font-weight:600}
+.cf-ey{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#b0101f;margin-bottom:10px}
+/* hero */
+.cf-hero{padding-top:84px!important}
+.cf-hero h1{font-size:clamp(42px,6.6vw,84px);line-height:1.02;letter-spacing:-.05em;font-weight:700;margin:0 0 20px;max-width:14ch}
+.cf-hero .sub{margin-bottom:32px}
+.cf-btns{display:flex;gap:12px;flex-wrap:wrap}
+.cf-track{margin-top:56px;background:#0f3b2c;border-radius:32px;padding:34px 34px 30px;color:#fff;position:relative;overflow:hidden}
+.cf-track::after{content:"";position:absolute;right:-100px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,63,.22),transparent 70%)}
+.cf-bar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.14);margin:8px 0 26px}
+.cf-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,#ffd23f,#ffb43f);transition:width 2.4s cubic-bezier(.3,.7,.2,1)}
+.cf-track.go .cf-bar i{width:100%}
+.cf-ms{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
+.cf-ms div{opacity:.35;transform:translateY(8px);transition:.6s}
+.cf-track.go .cf-ms div{opacity:1;transform:none}
+.cf-track.go .cf-ms div:nth-child(2){transition-delay:.45s}.cf-track.go .cf-ms div:nth-child(3){transition-delay:.9s}.cf-track.go .cf-ms div:nth-child(4){transition-delay:1.35s}.cf-track.go .cf-ms div:nth-child(5){transition-delay:1.8s}
+.cf-ms b{display:block;font-size:17px;letter-spacing:-.01em;margin:8px 0 4px}
+.cf-ms span{font-size:14px;color:#cde8da;line-height:1.4;display:block}
+.cf-ms em{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffd23f;color:#111;font-weight:800}
+.cf-ms div:last-child em{background:#25d366;color:#06361c}
+.cf-tt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;position:relative}
+.cf-tt b{font-size:20px}.cf-tt span{color:#ffd23f;font-weight:700}
+/* pasos detallados */
+.cf-steps{display:grid;gap:18px}
+.cf-st{display:grid;grid-template-columns:90px 1fr 1fr;gap:28px;align-items:center;background:var(--card);border-radius:28px;padding:30px 34px}
+.cf-st .n{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;background:linear-gradient(135deg,#ff6b5a,#ffb43f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cf-st h3{font-size:25px;letter-spacing:-.02em;margin:0 0 6px}
+.cf-st p{margin:0;color:var(--mute);font-size:16.5px;line-height:1.45}
+.cf-st ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cf-st li{display:flex;gap:10px;font-size:15.5px;line-height:1.4}
+.cf-st li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#ffd23f;margin-top:7px;box-shadow:0 0 0 3px rgba(255,210,63,.25)}
+.cf-who{display:inline-flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.cf-who span{font-size:12.5px;font-weight:700;border-radius:980px;padding:4px 10px}
+.cf-who .t{background:#e3ecff;color:#1b4fb8}.cf-who .n2{background:#e3f6ea;color:#0d7a45}
+/* checklist */
+.cf-ck{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.cf-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cf-it{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px 18px;cursor:pointer;transition:.2s;text-align:left;font:inherit;color:inherit}
+.cf-it:hover{border-color:#0f3b2c}
+.cf-it i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;transition:.2s;margin-top:1px}
+.cf-it[aria-pressed=true]{border-color:#18a957;background:color-mix(in srgb,#18a957 7%,var(--card))}
+.cf-it[aria-pressed=true] i{background:#18a957;border-color:#18a957}
+.cf-it[aria-pressed=true] i::after{content:"";width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.cf-it b{display:block;font-size:16.5px;letter-spacing:-.01em;margin-bottom:3px}
+.cf-it span{color:var(--mute);font-size:14.5px;line-height:1.4}
+.cf-prog{position:sticky;top:120px;background:#0f3b2c;color:#fff;border-radius:28px;padding:28px}
+.cf-ring{width:150px;height:150px;margin:0 auto 18px;position:relative}
+.cf-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cf-ring circle{fill:none;stroke-width:12}
+.cf-ring .bg{stroke:rgba(255,255,255,.14)}.cf-ring .fg{stroke:#ffd23f;stroke-linecap:round;transition:stroke-dashoffset .5s}
+.cf-ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.cf-ring small{display:block;font-size:13px;font-weight:500;color:#cde8da;letter-spacing:0;margin-top:4px}
+.cf-prog p{margin:0 0 18px;color:#cde8da;font-size:15px;text-align:center;line-height:1.45}
+.cf-prog .btn{width:100%}
+.cf-safe{margin-top:16px;display:flex;gap:12px;align-items:flex-start;background:#fff3cf;color:#5a4300;border-radius:18px;padding:16px 18px;font-size:14.5px;line-height:1.45}
+/* quién hace qué */
+.cf-wq{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cf-col{border-radius:28px;padding:32px}
+.cf-col h3{font-size:24px;margin:0 0 16px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.cf-col h3 em{font-style:normal;font-size:28px}
+.cf-col ul{margin:0;padding:0;list-style:none}
+.cf-col li{padding:11px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+.cf-you{background:var(--card)}
+.cf-us{background:#0f3b2c;color:#fff}.cf-us li{border-color:rgba(255,255,255,.14)}
+.cf-own{margin-top:18px;font-size:15.5px;color:var(--mute)}
+/* simulador */
+.cf-sim{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.cf-sp{background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:28px;color:var(--ink)}
+.cf-sp h3{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+.cf-sp>small{color:var(--mute);display:block;margin-bottom:18px}
+.cf-lab{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:16px 0 8px}
+.cf-ch{display:flex;flex-wrap:wrap;gap:8px}
+.cf-ch button{font:inherit;font-size:14.5px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;cursor:pointer}
+.cf-ch button[aria-pressed=true]{background:#0f3b2c;border-color:#0f3b2c;color:#fff}
+.cf-ch button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cf-go{margin-top:22px;width:100%}
+.cf-go:disabled{opacity:.4;cursor:not-allowed}
+.cf-out{background:#efeae2;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:12px;min-height:520px;color:#111;font-size:14.5px;line-height:1.42}
+.cf-wait{margin:auto;text-align:center;color:#666;max-width:30ch}
+.cf-wait b{display:block;font-size:44px;margin-bottom:8px}
+.cf-card{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.08);animation:cfin .5s ease both}
+.cf-card small{display:block;font-size:11.5px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.cf-card dl{display:grid;grid-template-columns:62px 1fr;gap:4px 10px;margin:8px 0 0;font-size:13.5px}
+.cf-card dt{font-weight:700}.cf-card dd{margin:0;color:#444}
+.cf-wa2{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;box-shadow:0 1px 1px rgba(0,0,0,.08);max-width:92%;animation:cfin .5s ease both}
+.cf-wa2.me{align-self:flex-end;background:#d9fdd3;border-radius:14px 14px 4px 14px}
+.cf-wa2 small{display:block;color:#8a8a8a;font-size:11px;margin-top:4px}
+.cf-q{display:grid;margin:10px -14px -12px;border-top:1px solid #eee}
+.cf-q button{font:inherit;font-weight:600;color:#1f7a55;background:none;border:0;border-top:1px solid #eee;padding:9px;cursor:pointer}
+.cf-q button:first-child{border:0}
+.cf-sep{align-self:center;font-size:11.5px;font-weight:700;background:#dfe7f2;color:#456;border-radius:8px;padding:3px 10px;animation:cfin .5s ease both}
+@keyframes cfin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* mensual vs 3 meses */
+.cf-cmp{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cf-pl{border-radius:28px;padding:32px;border:1.5px solid var(--line);background:var(--card);position:relative}
+.cf-pl.best{border:2px solid #0f3b2c;box-shadow:0 18px 50px rgba(15,59,44,.15)}
+.cf-pl.best::before{content:"Te conviene";position:absolute;top:-13px;left:28px;background:#ffd23f;color:#111;font-size:12.5px;font-weight:700;padding:5px 14px;border-radius:980px}
+.cf-pl h3{margin:0 0 6px;font-size:24px;letter-spacing:-.02em}
+.cf-pl>p{margin:0 0 18px;color:var(--mute);font-size:16px}
+.cf-tb{width:100%;border-collapse:collapse;font-size:15px}
+.cf-tb th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:0 0 8px}
+.cf-tb td{padding:10px 0;border-top:1px solid var(--line)}
+.cf-tb td:last-child,.cf-tb th:last-child{text-align:right}
+.cf-tb .g{color:#18a957;font-weight:700}
+/* faq */
+.cf-faq{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.cf-faq details{max-width:none;margin:0;background:var(--card)}
+/* cierre */
+.cf-end{background:#0f3b2c!important;color:#fff;text-align:center}
+.cf-end h2{color:#fff;margin:0 auto 16px;max-width:16ch;font-size:clamp(36px,6vw,64px)}
+.cf-end .sub{color:#cde8da;margin:0 auto 34px}
+.cf-end .contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media (max-width:980px){.cf-ck,.cf-sim{grid-template-columns:1fr}.cf-prog{position:static}.cf-st{grid-template-columns:70px 1fr}.cf-st ul{grid-column:1/-1}}
+@media (max-width:760px){.cf-ms{grid-template-columns:1fr;gap:14px}.cf-ms div{display:grid;grid-template-columns:34px 1fr;gap:0 12px}.cf-ms b{margin:0}.cf-ms span{grid-column:2}.cf-list,.cf-wq,.cf-cmp,.cf-faq{grid-template-columns:1fr}.cf-st{padding:24px;gap:14px 18px}.cf-st .n{font-size:48px}.cf-track,.cf-col,.cf-pl,.cf-sp{padding:24px}.cf-out{min-height:420px}}
+@media (prefers-reduced-motion:reduce){.cf-bar i,.cf-ms div{transition:none}}
+</style>
+
+<section class="cf-hero">
+ <div class="wrap">
+  <span class="cf-ey">Cómo funciona</span>
+  <h1 class="pt">De contratar a recibir citas en 7 días hábiles.</h1>
+  <p class="sub">Tú nos das tu información y nosotros hacemos todo lo demás. Sin saber de tecnología y sin configurar nada.</p>
+  <div class="cf-btns"><a class="btn cf-gold" href="/precios">Ver planes</a><a class="btn o" href="#prueba">Pruébalo como cliente</a></div>
+  <div class="cf-track" id="cfTrack">
+   <div class="cf-tt"><b>Tu arranque con iCita</b><span>~7 días hábiles</span></div>
+   <div class="cf-bar"><i></i></div>
+   <div class="cf-ms">
+    <div><em>1</em><b>Contratas</b><span>Pagas y firmas tu contrato.</span></div>
+    <div><em>2</em><b>Nos mandas tu info</b><span>Horarios, servicios, logo y requisitos.</span></div>
+    <div><em>3</em><b>Videollamada guiada</b><span>Creamos tus cuentas juntos.</span></div>
+    <div><em>4</em><b>Configuramos y probamos</b><span>Agenda, cobros y recordatorios.</span></div>
+    <div><em>✓</em><b>¡A recibir citas!</b><span>Entrega y capacitación en vivo.</span></div>
+   </div>
   </div>
-</section><section class="alt" id="video">
+ </div>
+</section>
+
+<section class="alt" id="pasos">
+ <div class="wrap">
+  <h2>Paso a paso, sin sorpresas.</h2>
+  <p class="sub">Esto es exactamente lo que pasa desde que decides contratar.</p>
+  <div class="cf-steps">
+   <div class="cf-st"><div class="n">1</div><div><h3>Contratas tu plan</h3><p>Eliges tu plan, pagas con tarjeta y firmas tu contrato de servicio.</p><div class="cf-who"><span class="t">Tú</span></div></div>
+    <ul><li>Mes a mes: pagas el Onboarding y tu primera mensualidad.</li><li>O pagas 3 meses por adelantado y la instalación es gratis.</li><li>Te llega tu factura para que la deduzcas.</li></ul></div>
+   <div class="cf-st"><div class="n">2</div><div><h3>Nos mandas tus requisitos</h3><p>Te enviamos la hoja de requisitos. Entre más rápido y completa nos la mandes, más rápido terminamos.</p><div class="cf-who"><span class="t">Tú</span></div></div>
+    <ul><li>Tus horarios, servicios, precios y duración de cada cita.</li><li>Tu logo y los datos de tu negocio.</li><li>Tus redes sociales y lo que quieres decirle a tu cliente antes de su cita.</li></ul></div>
+   <div class="cf-st"><div class="n">3</div><div><h3>Videollamada guiada</h3><p>Te acompañamos paso a paso para crear tus cuentas. Todas quedan a nombre de tu negocio.</p><div class="cf-who"><span class="t">Tú</span><span class="n2">iCita</span></div></div>
+    <ul><li>Tu cuenta de cobros con tarjeta (Stripe).</li><li>Tu agenda en línea conectada a tu calendario de Google.</li><li>Un cobro de prueba para dejar tus cobros listos.</li></ul></div>
+   <div class="cf-st"><div class="n">4</div><div><h3>Configuramos y probamos</h3><p>Nosotros armamos todo y lo probamos de punta a punta con una cita de prueba.</p><div class="cf-who"><span class="n2">iCita</span></div></div>
+    <ul><li>Tu agenda con tus servicios, horarios y tiempos entre citas.</li><li>Tus recordatorios de WhatsApp con tus indicaciones.</li><li>Tu panel de citas y tu panel financiero.</li></ul></div>
+   <div class="cf-st"><div class="n">5</div><div><h3>Te lo entregamos funcionando</h3><p>Ese día te capacitamos en vivo y empiezas a recibir citas.</p><div class="cf-who"><span class="n2">iCita</span></div></div>
+    <ul><li>Sesión en vivo de 45 minutos para ti y tu equipo.</li><li>Cargamos las citas que ya tienes apartadas.</li><li>Ponemos tu enlace en tu WhatsApp Business, tus redes y Google Maps.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="requisitos">
+ <div class="wrap">
+  <h2>Lo que necesitamos de ti.</h2>
+  <p class="sub">Ve marcando lo que ya tienes. Con todo listo, arrancamos más rápido.</p>
+  <div class="cf-ck">
+   <div class="cf-list" id="cfList">
+    <button type="button" class="cf-it" aria-pressed="false"><i></i><div><b>Logo y datos del negocio</b><span>Logo cuadrado en buena calidad, nombre, dirección, teléfono y correo.</span></div></button>
+    <button type="button" class="cf-it" aria-pressed="false"><i></i><div><b>Días y horarios</b><span>Cuándo atiendes, tus descansos y los días que no trabajas.</span></div></button>
+    <button type="button" class="cf-it" aria-pressed="false"><i></i><div><b>Servicios</b><span>Nombre exacto, precio y cuánto dura cada cita.</span></div></button>
+    <button type="button" class="cf-it" aria-pressed="false"><i></i><div><b>Tiempo entre citas</b><span>El margen que quieres dejar entre una cita y otra.</span></div></button>
+    <button type="button" class="cf-it" aria-pressed="false"><i></i><div><b>Indicaciones y políticas</b><span>Lo que tu cliente debe saber antes de llegar, y tu política de cancelación.</span></div></button>
+    <button type="button" class="cf-it" aria-pressed="false"><i></i><div><b>Tus redes sociales</b><span>Los enlaces de las redes y plataformas donde está tu negocio.</span></div></button>
+    <button type="button" class="cf-it" aria-pressed="false"><i></i><div><b>Un Gmail del negocio</b><span>Con él se crean tu agenda y tu acceso al panel.</span></div></button>
+    <button type="button" class="cf-it" aria-pressed="false"><i></i><div><b>Para tus cobros</b><span>Ten a la mano INE, RFC, constancia de situación fiscal y tu cuenta bancaria. Tú los capturas en la videollamada.</span></div></button>
+    <button type="button" class="cf-it" aria-pressed="false"><i></i><div><b>Quién lleva la agenda</b><span>El correo de quien marcará los pagos en efectivo y las faltas.</span></div></button>
+    <button type="button" class="cf-it" aria-pressed="false"><i></i><div><b>Contrato y aviso de privacidad</b><span>Tu contrato firmado y el aviso de privacidad de tu negocio.</span></div></button>
+   </div>
+   <aside class="cf-prog">
+    <div class="cf-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="cfRing" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div><span id="cfN">0 de 10<small>listos</small></span></div></div>
+    <p id="cfMsg">Marca lo que ya tienes y ve qué tan cerca estás de arrancar.</p>
+    <a class="btn cf-gold" href="/precios">Ver planes</a>
+    <div class="cf-safe"><span>🔒</span><span>Nunca te vamos a pedir contraseñas, NIP ni códigos de verificación.</span></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="quien-hace-que">
+ <div class="wrap">
+  <h2>Tú das la información. Nosotros, el resto.</h2>
+  <p class="sub">Quién hace qué, claro desde el principio.</p>
+  <div class="cf-wq">
+   <div class="cf-col cf-you"><h3><em>🙋</em>Tú</h3><ul><li>Eliges tu plan y firmas tu contrato.</li><li>Nos mandas tus requisitos.</li><li>Te conectas a una videollamada para crear tus cuentas.</li><li>Revisas y autorizas los textos de tus mensajes.</li><li>Atiendes a tus clientes.</li></ul></div>
+   <div class="cf-col cf-us"><h3><em>⚙️</em>iCita</h3><ul><li>Configuramos tu agenda, servicios y horarios.</li><li>Redactamos tus recordatorios de WhatsApp.</li><li>Armamos tu panel de citas y tu panel financiero.</li><li>Probamos todo con una cita de prueba.</li><li>Te capacitamos y te damos soporte por WhatsApp.</li></ul></div>
+  </div>
+  <p class="cf-own">Tu cuenta de cobros y tu agenda quedan a nombre de tu negocio. Tu panel es de iCita y te lo prestamos mientras dure tu servicio; si cancelas, te entregamos una copia de tus datos.</p>
+ </div>
+</section>
+
+<section id="prueba">
+ <div class="wrap">
+  <span class="cf-ey">Pruébalo tú mismo</span>
+  <h2>Agenda como si fueras tu cliente.</h2>
+  <p class="sub">Escoge, reserva y mira lo que le llegaría a tu cliente. Es una demostración: no se cobra nada.</p>
+  <div class="cf-sim">
+   <div class="cf-sp">
+    <h3>Franquicias Podologs</h3><small>Sucursal CDMX · Reserva tu cita</small>
+    <div class="cf-lab">1. Servicio</div>
+    <div class="cf-ch" id="cfSv"><button type="button" data-v="Quiropodia" data-p="450">Quiropodia · $450</button><button type="button" data-v="Uña encarnada" data-p="380">Uña encarnada · $380</button><button type="button" data-v="Pie diabético" data-p="520">Pie diabético · $520</button></div>
+    <div class="cf-lab">2. Día</div>
+    <div class="cf-ch" id="cfDy"><button type="button" data-v="martes 15">Mar 15</button><button type="button" data-v="miércoles 16">Mié 16</button><button type="button" data-v="jueves 17">Jue 17</button><button type="button" data-v="viernes 18">Vie 18</button></div>
+    <div class="cf-lab">3. Hora</div>
+    <div class="cf-ch" id="cfHr"><button type="button" data-v="9:00 a.m.">9:00</button><button type="button" disabled>9:45</button><button type="button" data-v="10:30 a.m.">10:30</button><button type="button" data-v="12:45 p.m.">12:45</button><button type="button" disabled>13:30</button><button type="button" data-v="4:00 p.m.">16:00</button></div>
+    <div class="cf-lab">4. Pago</div>
+    <div class="cf-ch" id="cfPy"><button type="button" data-v="t">Tarjeta</button><button type="button" data-v="e">Efectivo en sucursal</button></div>
+    <button type="button" class="btn cf-go" id="cfGo" disabled>Reservar</button>
+   </div>
+   <div class="cf-out" id="cfOut" aria-live="polite"><div class="cf-wait"><b>👈</b>Elige servicio, día, hora y forma de pago, y dale a Reservar.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="video">
   <div class="wrap">
     <h2>Míralo funcionando.</h2>
     <p class="sub">Un recorrido corto por iCita, de la reserva al cobro. <a href="/video" style="text-decoration:underline">Verlo en su propia página</a>.</p>
@@ -167,7 +378,67 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
       <div class="ph" id="vph"><i></i><span>Aquí va tu video de demostración</span></div>
     </div>
   </div>
-</section><section class="cta"><div class="wrap"><h2>Empieza hoy.</h2><p class="sub">Elige tu plan y te contactamos para arrancar.</p><div class="contact"><a class="btn" href="/precios">Ver precios</a><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20iCita">Hablar por WhatsApp</a></div></div></section>
+</section>
+
+<section id="mensual-o-3-meses">
+ <div class="wrap">
+  <h2>¿Mes a mes o 3 meses?</h2>
+  <p class="sub">Las dos opciones incluyen todo. Pagando 3 meses, la instalación te sale gratis.</p>
+  <div class="cf-cmp">
+   <div class="cf-pl"><h3>Mes a mes</h3><p>Pagas el Onboarding y tu primera mensualidad.</p>
+    <table class="cf-tb"><tr><th>Plan</th><th>Onboarding</th><th>Pago inicial</th></tr><tr><td>Start</td><td>$499</td><td>$998</td></tr><tr><td>Core</td><td>$599</td><td>$1,298</td></tr><tr><td>Advance</td><td>$799</td><td>$1,798</td></tr><tr><td>Elite</td><td>$999</td><td>$2,398</td></tr></table></div>
+   <div class="cf-pl best"><h3>3 meses por adelantado</h3><p>Pagas 3 mensualidades en un solo pago y el Onboarding no se cobra.</p>
+    <table class="cf-tb"><tr><th>Plan</th><th>Un solo pago</th><th>Te ahorras</th></tr><tr><td>Start</td><td>$1,497</td><td class="g">$499</td></tr><tr><td>Core</td><td>$2,097</td><td class="g">$599</td></tr><tr><td>Advance</td><td>$2,997</td><td class="g">$799</td></tr><tr><td>Elite</td><td>$4,197</td><td class="g">$999</td></tr></table></div>
+  </div>
+  <p class="cf-own">Precios en pesos mexicanos, IVA incluido, con el número de iCita. El Onboarding y Configuración Integral es un pago único no reembolsable. Consulta los <a href="/terminos-y-condiciones" style="text-decoration:underline">Términos y condiciones</a>.</p>
+ </div>
+</section>
+
+<section class="alt" id="dudas">
+ <div class="wrap">
+  <h2>Dudas del arranque.</h2>
+  <p class="sub">Lo que más nos preguntan antes de empezar.</p>
+  <div class="cf-faq">
+   <details><summary>¿Y si no sé nada de tecnología?</summary><p>No pasa nada. Las cuentas las creamos juntos en una videollamada, nosotros configuramos todo y el día de la entrega te capacitamos en vivo durante 45 minutos.</p></details>
+   <details><summary>¿Qué pasa con las citas que ya tengo apartadas?</summary><p>Las cargamos en el sistema como parte de tu instalación, para que no tengas que llevar dos agendas.</p></details>
+   <details><summary>¿Las cuentas son mías?</summary><p>Sí. Tu cuenta de cobros con tarjeta y tu agenda quedan a nombre de tu negocio. Tu panel es de iCita y te lo prestamos mientras dure tu servicio; si cancelas, te entregamos una copia de tus datos.</p></details>
+   <details><summary>¿Cuándo empiezan a contar los 7 días hábiles?</summary><p>Desde que pagas el Onboarding y Configuración Integral y nos entregas tus horarios, logotipos y los requisitos solicitados.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="cf-end">
+ <div class="wrap">
+  <h2>En una semana, tu agenda trabaja sola.</h2>
+  <p class="sub">Elige tu plan y te mandamos la hoja de requisitos para arrancar. ¿Dudas? Te respondemos por WhatsApp.</p>
+  <div class="contact"><a class="btn cf-gold" href="/precios">Ver planes</a><a class="btn cf-wa" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20quiero%20arrancar%20con%20iCita">Escríbenos por WhatsApp</a></div>
+ </div>
+</section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* barra de arranque */
+var tr=$('cfTrack');if(tr){if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){tr.classList.add('go');o.disconnect()}})},{threshold:.4}).observe(tr)}else tr.classList.add('go')}
+/* checklist */
+var its=document.querySelectorAll('#cfList .cf-it'),ring=$('cfRing'),N=$('cfN'),M=$('cfMsg'),C=326.7;
+function upd(){var n=0;its.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')n++});ring.style.strokeDashoffset=(C*(1-n/its.length)).toFixed(1);N.innerHTML=n+' de '+its.length+'<small>listos</small>';
+ M.textContent=n===0?'Marca lo que ya tienes y ve qué tan cerca estás de arrancar.':n<5?'¡Buen inicio! Lo que falta te lo explicamos en la hoja de requisitos.':n<its.length?'¡Ya casi! Con esto arrancamos muy rápido.':'¡Todo listo! Elige tu plan y arrancamos.'}
+its.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()})});
+/* simulador */
+var sel={},out=$('cfOut'),go=$('cfGo');
+['cfSv','cfDy','cfHr','cfPy'].forEach(function(id){var bs=$(id).querySelectorAll('button:not([disabled])');bs.forEach(function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});sel[id]=b;go.disabled=!(sel.cfSv&&sel.cfDy&&sel.cfHr&&sel.cfPy)})})});
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+go.addEventListener('click',function(){var sv=sel.cfSv.dataset.v,pr=sel.cfSv.dataset.p,dy=sel.cfDy.dataset.v,hr=sel.cfHr.dataset.v,tj=sel.cfPy.dataset.v==='t',pago=tj?'Pagado con tarjeta · $'+pr:'Pago en efectivo en sucursal · $'+pr;
+ out.innerHTML='<div class="cf-sep">Al instante · Correo</div><div class="cf-card"><small>✉ Se ha programado un nuevo evento</small><b>'+esc(sv)+' en Franquicias Podologs</b><dl><dt>Cuándo</dt><dd>'+esc(dy)+' de diciembre, '+esc(hr)+'</dd><dt>Dónde</dt><dd>Sucursal CDMX</dd><dt>Pago</dt><dd>'+esc(pago)+'</dd></dl></div>';
+ setTimeout(function(){out.insertAdjacentHTML('beforeend','<div class="cf-sep">24 horas antes · WhatsApp</div><div class="cf-wa2">📅 Hola, te recordamos tu cita de '+esc(sv)+' en Franquicias Podologs el '+esc(dy)+' a las '+esc(hr)+' Responde con uno de los botones.<small>Mensaje automático de iCita</small><div class="cf-q"><button type="button" data-a="c">Confirmar</button><button type="button" data-a="x">Cancelar</button><button type="button" data-a="r">Reprogramar</button></div></div>');
+  out.querySelectorAll('.cf-q button').forEach(function(b){b.addEventListener('click',function(){var a=b.dataset.a;out.querySelectorAll('.cf-q button').forEach(function(x){x.disabled=true});
+   var r=a==='c'?'Gracias por confirmar tu cita 😊 Para tu mejor atención: ⏰ llega 10 minutos antes y 👟 usa calzado cómodo. ¡Te esperamos!':a==='x'?'Tu cita fue cancelada. El horario se libera para otro cliente. Si quieres agendar otra, entra a tu enlace de reserva.':'Elige tu nuevo horario desde el enlace de reserva. Tu agenda se actualiza sola.';
+   out.insertAdjacentHTML('beforeend','<div class="cf-wa2 me">'+b.textContent+'</div><div class="cf-wa2">'+r+'</div>'+(a==='c'?'<div class="cf-sep">2 horas y media antes · WhatsApp</div><div class="cf-wa2">👋 No olvides tu cita de hoy a las '+esc(hr)+'</div>':''));out.scrollTop=out.scrollHeight})})},900)});
+upd();
+})();
+</script>
+
 <footer><div class="fcols"><div><a class="logo" href="/" aria-label="iCita, inicio" style="margin-bottom:10px"><img src="/logo.svg" alt="iCita"></a><div>Una vez que entras, dejas de perder citas.</div></div>
 <div><h4>Producto</h4><a href="/producto">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/precios">Precios</a></div>
 <div><h4>Empresa</h4><a href="/por-que-icita">Por qué iCita</a><a href="/ideal-para">Ideal para</a><a href="/preguntas">Preguntas frecuentes</a><a href="/contacto">Contacto</a></div>

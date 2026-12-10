@@ -265,9 +265,19 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 .pq-side{display:flex;flex-direction:column;align-items:center;gap:16px}
 .pq-tag{font-size:14px;font-weight:700;border-radius:980px;padding:7px 16px}
 .pq-tag.bad{background:#ffe3e1;color:#c4231a}.pq-tag.good{background:#e3f6ea;color:#0d7a45}
-.pq-ph{width:100%;max-width:330px;background:#111;border-radius:42px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.2)}
-.pq-sc{border-radius:33px;height:520px;overflow:hidden;display:flex;flex-direction:column;font-size:14px;line-height:1.4;color:#111}
-.pq-bar{padding:16px 18px 12px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:14.5px}
+.pq-ph{position:relative;width:100%;max-width:320px;padding:3px;border-radius:58px;background:linear-gradient(135deg,#eef2f6 0%,#b7c3cf 22%,#dfe6ed 48%,#98a6b4 74%,#e4eaf0 100%);box-shadow:0 34px 70px rgba(20,40,60,.28),inset 0 0 0 1px rgba(255,255,255,.6)}
+.pq-ph::before,.pq-ph::after{content:"";position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#8d9aa7,#d9e0e7)}
+.pq-ph::before{left:-3px;top:120px;height:44px;box-shadow:0 60px 0 #a9b5c1}
+.pq-ph::after{right:-3px;top:150px;height:70px}
+.pq-bz{background:#050505;border-radius:55px;padding:7px}
+.pq-isl{position:absolute;left:50%;top:11px;width:96px;height:28px;margin-left:-48px;border-radius:20px;background:#000;z-index:5}
+.pq-st{display:flex;justify-content:space-between;align-items:center;height:46px;padding:4px 30px 0;font-size:14px;font-weight:700;flex:none}
+.pq-st i{display:inline-block;width:24px;height:11px;border:1.5px solid currentColor;border-radius:3.5px;position:relative;opacity:.9}
+.pq-st i::after{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;background:currentColor;border-radius:1.5px}
+.pq-bot .pq-st{background:#5b5f66;color:#fff}.pq-ic .pq-st{background:#0f3b2c;color:#fff}
+.pq-ai{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;background:#ffd23f;color:#111;border-radius:6px;padding:1px 6px;vertical-align:2px}
+.pq-sc{position:relative;border-radius:48px;height:560px;overflow:hidden;display:flex;flex-direction:column;font-size:14px;line-height:1.4;color:#111}
+.pq-bar{padding:6px 20px 12px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:14.5px}
 .pq-bar i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px}
 .pq-bar small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
 .pq-bot .pq-sc{background:#efeae2}.pq-bot .pq-bar{background:#5b5f66;color:#fff}.pq-bot .pq-bar i{background:#fff}
@@ -361,7 +371,7 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 .pq-end .sub{color:#cde8da;margin:0 auto 34px}
 .pq-end .contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 @media (max-width:900px){.pq-vs{grid-template-columns:1fr;justify-items:center}.pq-mid{order:0}.pq-calc,.pq-mxg{grid-template-columns:1fr}.pq-com{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.pq-com,.pq-mxl{grid-template-columns:1fr}.pq-in,.pq-out{padding:24px}.pq-sc{height:470px}}
+@media (max-width:640px){.pq-com,.pq-mxl{grid-template-columns:1fr}.pq-in,.pq-out{padding:24px}.pq-sc{height:520px}}
 @media (prefers-reduced-motion:reduce){.pq-m{opacity:1;transform:none}.pq-in2{transition:none}}
 </style>
 
@@ -372,8 +382,8 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
   <p class="sub">Mientras otros ponen un robot a platicar con tus clientes, en iCita tu cliente toca un horario, paga y listo. Mira la diferencia.</p>
   <div class="pq-btns"><a class="btn pq-gold" href="/precios">Ver planes</a><a class="btn o" href="#compara">Compara con lo que usas</a></div>
   <div class="pq-vs" aria-label="Comparación animada entre un robot que platica e iCita">
-   <div class="pq-side pq-bot"><span class="pq-tag bad">Un robot que platica</span>
-    <div class="pq-ph"><div class="pq-sc"><div class="pq-bar"><i>🤖</i><div>Asistente virtual<small>en línea</small></div></div>
+   <div class="pq-side pq-bot"><span class="pq-tag bad">Un robot con IA que platica</span>
+    <div class="pq-ph"><div class="pq-bz"><div class="pq-sc"><span class="pq-isl"></span><div class="pq-st"><span>4:58</span><i></i></div><div class="pq-bar"><i>🤖</i><div>Asistente virtual <span class="pq-ai">IA</span><small>en línea · inteligencia artificial</small></div></div>
      <div class="pq-chat" id="pqBot">
       <div class="pq-m me">Hola, quiero una cita el viernes a las 5</div>
       <div class="pq-m">¡Hola! 😊 Para agendar, escribe la fecha en formato DD/MM/AAAA</div>
@@ -382,15 +392,15 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
       <div class="pq-m me">18/12</div>
       <div class="pq-m err">Ese horario no está disponible. ¿Deseas intentar otra fecha?</div>
       <div class="pq-m me">mejor les llamo 😤</div>
-     </div><div class="pq-clock"><span>⏱ <span id="pqT1">0:00</span></span><span id="pqR1">Sin cita</span></div></div></div></div>
+     </div><div class="pq-clock"><span>⏱ <span id="pqT1">0:00</span></span><span id="pqR1">Sin cita</span></div></div></div></div></div>
    <div class="pq-mid">VS</div>
    <div class="pq-side pq-ic"><span class="pq-tag good">iCita</span>
-    <div class="pq-ph"><div class="pq-sc" style="position:relative"><div class="pq-bar"><i>FP</i><div>Franquicias Podologs<small>Reserva tu cita</small></div></div>
+    <div class="pq-ph"><div class="pq-bz"><div class="pq-sc"><span class="pq-isl"></span><div class="pq-st"><span>4:58</span><i></i></div><div class="pq-bar"><i>FP</i><div>Franquicias Podologs<small>Reserva tu cita</small></div></div>
      <div class="pq-book"><b class="t">Quiropodia · $450</b><div style="color:#666;font-size:13px">Viernes 18 de diciembre</div>
       <div class="pq-sl" id="pqSl"><span>9:00</span><span class="x">10:30</span><span>12:00</span><span class="x">13:30</span><span>16:00</span><span>17:00</span></div>
       <div class="pq-pay" id="pqPay">Pagar $450 con tarjeta</div>
       <div class="pq-done" id="pqDone"><i></i><div><b>¡Cita reservada y pagada!</b><span>Viernes 18, 5:00 p.m. Te llegó tu confirmación.</span></div></div>
-     </div><span class="pq-tap" id="pqTap"></span><div class="pq-clock"><span>⏱ <span id="pqT2">0:00</span></span><span id="pqR2">Eligiendo…</span></div></div></div></div>
+     </div><span class="pq-tap" id="pqTap"></span><div class="pq-clock"><span>⏱ <span id="pqT2">0:00</span></span><span id="pqR2">Eligiendo…</span></div></div></div></div></div>
   </div>
  </div>
 </section>

@@ -175,7 +175,7 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 .pd-ok i::after{content:"";width:11px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 .pd-ok b{display:block;font-size:15px}.pd-ok span{color:#6b6b6b;font-size:12.5px}
 /* recorrido */
-.pd-tl{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
+.pd-tl{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
 .pd-steps{list-style:none;margin:0;padding:0;position:relative}
 .pd-steps::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--line)}
 .pd-steps li{position:relative;padding:0 0 6px 56px}
@@ -189,6 +189,56 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 .pd-steps h3{margin:0;font-size:20px;letter-spacing:-.02em}
 .pd-steps p{margin:4px 0 0;color:var(--mute);font-size:15.5px;display:none}
 .pd-steps li.on p{display:block}
+.pd-duo{position:sticky;top:120px;padding:9px;border-radius:38px;background:linear-gradient(145deg,#f4f4f6,#b9bbc1 45%,#e7e8eb 55%,#a9abb1);box-shadow:0 34px 70px rgba(0,0,0,.25),inset 0 1px 1px #fff;animation:pdfl 8s ease-in-out infinite}
+.pd-dscr{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:30px;overflow:hidden;background:#111;height:560px}
+.pd-dscr::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.18) 40%,rgba(255,255,255,.25) 50%,rgba(0,0,0,.18) 60%,transparent);pointer-events:none;z-index:2}
+.pd-p{display:flex;flex-direction:column;overflow:hidden;color:#111;font-size:12.5px;line-height:1.4;animation:pdin .5s ease both}
+.pd-p+.pd-p{animation-delay:.15s}
+.pd-ph{display:flex;align-items:center;gap:8px;padding:14px 14px 10px;font-weight:700;font-size:13px}
+.pd-ph i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.pd-ph small{display:block;font-weight:500;font-size:10.5px;opacity:.7}
+.pd-pb{padding:4px 14px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.k-rs{background:#fff}.k-rs .pd-ph i{background:#ff6b5a;color:#fff}
+.k-ml{background:#f6f8fc}.k-ml .pd-ph{background:#fff;border-bottom:1px solid #eceff3}.k-ml .pd-ph i{background:#e8eefc;color:#2f5fd0}
+.k-wa{background:#efeae2}.k-wa .pd-ph{background:#1f7a55;color:#fff}.k-wa .pd-ph i{background:#fff;color:#1f7a55}
+.k-pc,.k-pf{background:#fff}.k-pc .pd-ph,.k-pf .pd-ph{background:#0f3b2c;color:#fff}.k-pc .pd-ph i,.k-pf .pd-ph i{background:#ffd23f;color:#111}
+.pd-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:11px}
+.pd-cal b{font-size:10px;color:#888;font-weight:600}
+.pd-cal span{padding:5px 0;border-radius:7px;background:#f3f3f3;font-weight:600}
+.pd-cal span.x{background:none;color:#ccc;font-weight:400}.pd-cal span.on{background:#111;color:#fff}
+.pd-fld{border:1px solid #e3e3e3;border-radius:9px;padding:7px 9px;background:#fff}
+.pd-fld small{display:block;color:#888;font-size:10px}
+.pd-btn{background:#111;color:#fff;text-align:center;border-radius:9px;padding:9px;font-weight:700}
+.pd-chk{width:44px;height:44px;border-radius:50%;border:1.5px solid #d8d8d8;display:grid;place-items:center;margin:14px auto 4px}
+.pd-chk::after{content:"";width:13px;height:7px;border-left:2.5px solid #18a957;border-bottom:2.5px solid #18a957;transform:rotate(-45deg) translate(1px,-2px)}
+.pd-kv{display:grid;grid-template-columns:52px 1fr;gap:6px 8px;font-size:11.5px}
+.pd-kv dt{font-weight:700}.pd-kv dd{margin:0;color:#444}
+.pd-mail2{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pd-inbox{display:flex;gap:8px;align-items:center;background:#fff;border-radius:10px;padding:8px 10px;font-size:11.5px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.pd-inbox b{display:block}.pd-inbox span{color:#777}
+.pd-inbox.new{border-left:3px solid #2f5fd0}
+.pd-wm{background:#fff;border-radius:11px 11px 11px 3px;padding:9px 10px;box-shadow:0 1px 1px rgba(0,0,0,.08);max-width:94%}
+.pd-wm.me{align-self:flex-end;background:#d9fdd3;border-radius:11px 11px 3px 11px}
+.pd-wm small{display:block;color:#8a8a8a;font-size:9.5px;margin-top:4px}
+.pd-wm .q{display:grid;margin:8px -10px -9px;border-top:1px solid #eee}
+.pd-wm .q span{text-align:center;padding:7px;color:#1f7a55;font-weight:600;border-top:1px solid #eee}
+.pd-wm .q span:first-child{border:0}
+.pd-tb{width:100%;border-collapse:collapse;font-size:11px}
+.pd-tb th{background:#111;color:#fff;font-weight:600;text-align:left;padding:5px 6px}
+.pd-tb td{padding:6px;border-bottom:1px solid #eee;background:#f7f7f7}
+.pd-tb tr.hl td{background:#fff8d6;animation:pdhl 1.6s ease}
+@keyframes pdhl{0%{background:#ffe680}100%{background:#fff8d6}}
+.pd-tag{display:inline-block;border-radius:980px;padding:2px 7px;font-weight:700;font-size:10px;white-space:nowrap}
+.s-p{background:#eee;color:#555}.s-r{background:#e8eefc;color:#2f5fd0}.s-c{background:#e3f6ea;color:#0d7a45}.s-n{background:#ffe3e1;color:#c4231a}.s-e{background:#fff3cf;color:#7a5a00}
+.pd-fin{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.pd-fin div{background:#f1f1f1;padding:6px 7px}
+.pd-fin small{display:block;color:#777;font-size:9.5px}
+.pd-fin b{font-size:15px;letter-spacing:-.02em}
+.pd-fh{background:#111;color:#fff;font-weight:700;font-size:10.5px;padding:4px 7px}
+.pd-fr{display:flex;justify-content:space-between;background:#f1f1f1;padding:3px 7px;font-size:10.5px}
+.pd-fr b{font-weight:700}
+.pd-two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pd-note{font-size:9.5px;color:#999;text-align:right}
 .pd-phone{position:sticky;top:110px;background:#111;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
 .pd-scr{background:#efeae2;border-radius:34px;min-height:560px;overflow:hidden;display:flex;flex-direction:column;color:#111}
 .pd-top{background:#0f3b2c;color:#fff;padding:18px 18px 12px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
@@ -255,8 +305,8 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 .pd-end h2{color:#fff;margin:0 auto 16px;max-width:16ch;font-size:clamp(36px,6vw,64px)}
 .pd-end .sub{color:#cde8da;margin:0 auto 34px}
 .pd-end .contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-@media (max-width:980px){.pd-hg,.pd-tl,.pd-feat{grid-template-columns:1fr}.pd-feat.rev .pd-vis{order:0}.pd-phone{position:static;max-width:380px;margin:0 auto}.pd-who,.pd-sec,.pd-inst{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.pd-who,.pd-sec,.pd-inst{grid-template-columns:1fr}.pd-stage{height:420px}.pd-c1{width:72%}.pd-c2{width:70%}.pd-c3{width:66%}.pd-vis{padding:28px 20px;min-height:0}.pd-feat{gap:28px;margin-bottom:64px}.pd-w,.pd-s{padding:26px}}
+@media (max-width:980px){.pd-hg,.pd-tl,.pd-feat{grid-template-columns:1fr}.pd-feat.rev .pd-vis{order:0}.pd-duo{position:static;max-width:640px;margin:0 auto;animation:none}.pd-who,.pd-sec,.pd-inst{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pd-duo{zoom:.56}.pd-dscr{height:600px}.pd-who,.pd-sec,.pd-inst{grid-template-columns:1fr}.pd-stage{height:420px}.pd-c1{width:72%}.pd-c2{width:70%}.pd-c3{width:66%}.pd-vis{padding:28px 20px;min-height:0}.pd-feat{gap:28px;margin-bottom:64px}.pd-w,.pd-s{padding:26px}}
 @media (prefers-reduced-motion:reduce){.pd-c,.pd-body{animation:none}}
 </style>
 
@@ -289,7 +339,7 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
     <li data-n="6"><button type="button"><span class="pd-when">2 horas y media antes</span><h3>Último recordatorio</h3><p>Un aviso final para que no se le olvide su cita.</p></button></li>
     <li data-n="7"><button type="button"><span class="pd-when">Después de la cita</span><h3>Todo queda en tu panel</h3><p>Ves qué se pagó con tarjeta, qué registró tu recepción en efectivo y quién no asistió.</p></button></li>
    </ol>
-   <div class="pd-phone" aria-live="polite"><div class="pd-scr"><div class="pd-top" id="pdTop"></div><div class="pd-body" id="pdBody"></div></div></div>
+   <div class="pd-duo" aria-live="polite"><div class="pd-dscr" id="pdDuo"></div></div>
   </div>
  </div>
 </section>
@@ -319,14 +369,14 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 
   <div class="pd-feat rev">
    <div><h3>Tu panel de dinero</h3><p>Sabes cuánto entró, cómo entró y qué se perdió, sin hacer cuentas.</p>
-    <ul><li>Lo cobrado con tarjeta y lo registrado en efectivo.</li><li>Tus servicios más pedidos.</li><li>Citas canceladas y clientes que no asistieron.</li><li>Por semana o por mes.</li></ul></div>
-   <div class="pd-vis pd-v4"><div class="pd-c"><small>Ingresos de la semana · Datos de ejemplo</small><div class="pd-tot">$12,850</div><div class="pd-bar"><i></i><i></i></div><div class="pd-row"><span>Tarjeta</span><b>$9,350</b></div><div class="pd-row"><span>Efectivo</span><b>$3,500</b></div><div class="pd-row"><span>No asistieron</span><b>1</b></div></div></div>
+    <ul><li>Lo cobrado con tarjeta y lo registrado en efectivo.</li><li>Tus servicios más pedidos.</li><li>Citas canceladas y clientes que no asistieron.</li><li>Ingresos de hoy, de la semana y del mes.</li></ul></div>
+   <div class="pd-vis pd-v4"><div class="pd-c" style="padding:16px"><b style="display:block;margin-bottom:8px">Panel financiero · Franquicias Podologs</b><div class="pd-fin"><div><small>Ingresos de hoy</small><b>$1,420</b></div><div><small>De la semana</small><b>$12,850</b></div><div><small>Del mes</small><b>$48,600</b></div></div><div class="pd-two" style="margin-top:6px"><div><div class="pd-fh">Tarjeta (Stripe)</div><div class="pd-fr"><span>Hoy</span><b>$970</b></div><div class="pd-fr"><span>Semana</span><b>$9,350</b></div><div class="pd-fr"><span>Mes</span><b>$35,100</b></div></div><div><div class="pd-fh">Efectivo (sucursal)</div><div class="pd-fr"><span>Hoy</span><b>$450</b></div><div class="pd-fr"><span>Semana</span><b>$3,500</b></div><div class="pd-fr"><span>Mes</span><b>$13,500</b></div></div></div><div class="pd-fin" style="margin-top:6px"><div><small>Canceladas</small><b>3</b></div><div><small>No asistieron</small><b>4</b></div><div><small>No se concretó</small><b>$1,710</b></div></div><div class="pd-note" style="margin-top:6px">Datos de ejemplo</div></div></div>
   </div>
 
   <div class="pd-feat">
    <div><h3>Agendas y sucursales</h3><p>Crece sin cambiar de sistema.</p>
-    <ul><li>Cada agenda puede ser un profesional o un consultorio.</li><li>De 1 a 5 agendas incluidas, según tu plan.</li><li>Puedes sumar agendas extra a tu plan.</li><li>Cada suscripción cubre una sucursal. Desde la segunda, el Onboarding va a mitad de precio.</li></ul></div>
-   <div class="pd-vis pd-v5"><div class="pd-c"><small>Agendas · Sucursal CDMX</small><div class="pd-ag"><div style="background:#ffe1dc">Podólogo 1<small>8 citas hoy</small></div><div style="background:#dff5e9">Podólogo 2<small>6 citas hoy</small></div><div style="background:#e3ecff">Consultorio 3<small>5 citas hoy</small></div><div style="background:#f1f1f1;color:#777">+ Agenda extra<small>Cuando la necesites</small></div></div></div></div>
+    <ul><li>Una agenda es un calendario con sus propios horarios: una por cada profesional o cabina que atiende al mismo tiempo.</li><li>De 1 a 5 agendas incluidas, según tu plan.</li><li>Puedes sumar agendas extra a tu plan.</li><li>Cada suscripción cubre una sucursal. Desde la segunda, el Onboarding va a mitad de precio.</li></ul></div>
+   <div class="pd-vis pd-v5"><div class="pd-c"><small>Agendas · Sucursal CDMX</small><div class="pd-ag"><div style="background:#ffe1dc">Podólogo 1<small>8 citas hoy</small></div><div style="background:#dff5e9">Podólogo 2<small>6 citas hoy</small></div><div style="background:#e3ecff">Podólogo 3<small>5 citas hoy</small></div><div style="background:#f1f1f1;color:#777">+ Agenda extra<small>Cuando la necesites</small></div></div></div></div>
   </div>
  </div>
 </section>
@@ -381,18 +431,28 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 
 <script>
 (function(){
-var L=document.querySelectorAll('#pdSteps li'),top=document.getElementById('pdTop'),body=document.getElementById('pdBody');if(!L.length)return;
-var WA='<i>iC</i><div>iCita<small>Cuenta de empresa</small></div>',BK='<i>FP</i><div>Franquicias Podologs<small>Reserva tu cita</small></div>',ML='<i>@</i><div>Correo<small>Bandeja de entrada</small></div>',PN='<i>$</i><div>Tu panel<small>Hoy</small></div>';
+var L=document.querySelectorAll('#pdSteps li'),duo=document.getElementById('pdDuo');if(!L.length)return;
+function P(k,t,sub,ic,body){return '<div class="pd-p k-'+k+'"><div class="pd-ph"><i>'+ic+'</i><div>'+t+'<small>'+sub+'</small></div></div><div class="pd-pb">'+body+'</div></div>'}
+var cal='<div class="pd-cal"><b>L</b><b>M</b><b>M</b><b>J</b><b>V</b><b>S</b><b>D</b>'+(function(){var h='<span class="x"></span>',d;for(d=1;d<=31;d++)h+='<span class="'+(d<10||d%7===6?'x':(d===17?'on':''))+'">'+d+'</span>';return h})()+'</div>';
+var slots='<div class="pd-sl"><span>9:00</span><span class="off">9:45</span><span class="on">10:30</span><span>11:15</span></div>';
+var RS=function(b){return P('rs','Franquicias Podologs','Reserva tu cita','FP',b)},ML=function(b){return P('ml','Correo','Bandeja de entrada','✉',b)},WA=function(b){return P('wa','iCita','Cuenta de empresa','iC',b)},PC=function(b){return P('pc','Panel de citas','Hoy · jueves 17','📋',b)},PF=function(b){return P('pf','Panel financiero','Franquicias Podologs','$',b)};
+function citas(st){var r=[['10:30','Wendy Woo','Quiropodia','Tarjeta',st],['11:15','Cliente 2','Quiropodia','Efectivo','<span class="pd-tag s-c">Confirmada</span>'],['12:45','Cliente 3','Pie diabético','Tarjeta','<span class="pd-tag s-c">Confirmada</span>'],['16:00','Cliente 4','Uña encarnada','Efectivo','<span class="pd-tag s-p">Pendiente</span>']];
+ return '<table class="pd-tb"><tr><th>Hora</th><th>Cliente</th><th>Pago</th><th>Estado</th></tr>'+r.map(function(x,i){return '<tr'+(i===0?' class="hl"':'')+'><td>'+x[0]+'</td><td>'+x[1]+'<br><span style="color:#888">'+x[2]+'</span></td><td>'+x[3]+'</td><td>'+x[4]+'</td></tr>'}).join('')+'</table>'}
+var fin='<div class="pd-fin"><div><small>Ingresos de hoy</small><b>$1,420</b></div><div><small>De la semana</small><b>$12,850</b></div><div><small>Del mes</small><b>$48,600</b></div></div>'+
+'<div class="pd-two"><div><div class="pd-fh">Tarjeta (Stripe)</div><div class="pd-fr"><span>Hoy</span><b>$970</b></div><div class="pd-fr"><span>Semana</span><b>$9,350</b></div><div class="pd-fr"><span>Mes</span><b>$35,100</b></div></div><div><div class="pd-fh">Efectivo (sucursal)</div><div class="pd-fr"><span>Hoy</span><b>$450</b></div><div class="pd-fr"><span>Semana</span><b>$3,500</b></div><div class="pd-fr"><span>Mes</span><b>$13,500</b></div></div></div>'+
+'<div class="pd-fin"><div><small>Por cobrar</small><b>$900</b></div><div><small>Citas pagadas</small><b>108</b></div><div><small>Ticket promedio</small><b>$450</b></div></div>'+
+'<div><div class="pd-fh">Ingresos por servicio del mes</div><div class="pd-fr"><span>Quiropodia</span><b>$21,600 · 48</b></div><div class="pd-fr"><span>Uña encarnada</span><b>$13,300 · 35</b></div><div class="pd-fr"><span>Pie diabético</span><b>$8,320 · 16</b></div><div class="pd-fr"><span>Plantillas</span><b>$5,380 · 9</b></div></div>'+
+'<div class="pd-fin"><div><small>Canceladas</small><b>3</b></div><div><small>No asistieron</small><b>4</b></div><div><small>No se concretó</small><b>$1,710</b></div></div><div class="pd-note">Datos de ejemplo</div>';
 var S=[
-[BK,'<div class="pd-mail"><b>Quiropodia · 45 min · $450</b><div style="margin:10px 0 8px;font-size:13px;color:#555">Jueves 17 de diciembre</div><div class="pd-sl"><span>9:00</span><span class="off">9:45</span><span class="on">10:30</span><span>11:15</span><span>12:45</span><span class="off">13:30</span><span>16:00</span><span>16:45</span></div><div class="pd-qb" style="margin-top:14px"><span style="background:#111;color:#fff;border-color:#111">Pagar con tarjeta</span><span>Pagar en efectivo en sucursal</span></div></div>'],
-[ML,'<div class="pd-mail"><span class="tag">Confirmado</span><h4>Se programó tu cita</h4><dl style="margin-top:12px"><dt>Qué</dt><dd>Quiropodia</dd><dt>Cuándo</dt><dd>Jueves 17 de diciembre, 10:30 a.m.</dd><dt>Quién</dt><dd>Franquicias Podologs y Wendy Woo</dd><dt>Dónde</dt><dd>Sucursal CDMX</dd><dt>Pago</dt><dd>Pagado con tarjeta</dd><dt>Notas</dt><dd>Primera visita</dd></dl></div>'],
-[WA,'<div class="pd-msg">📅 Hola Wendy Woo, te recordamos tu cita en Franquicias Podologs el 17 de diciembre a las 10:30 a.m. Responde con uno de los botones para confirmar, reprogramar o cancelar.<small>Mensaje automático de iCita</small><div class="pd-qb"><span>Confirmar</span><span>Cancelar</span><span>Reprogramar</span></div></div>'],
-[WA,'<div class="pd-msg me">Confirmar</div><div class="pd-msg">Gracias por confirmar tu cita 😊 Te esperamos en Franquicias Podologs. Para tu mejor atención: ⏰ llega 10 minutos antes, 👟 usa calzado cómodo y 💊 si tomas medicamentos, avísale a tu podólogo. ¡Hasta pronto!</div>'],
-[WA,'<div class="pd-msg">⏰ Hola Wendy Woo, tu cita en Franquicias Podologs es mañana a las 10:30 a.m. ¡Te esperamos!<small>Triple Recordatorio · extra</small></div>'],
-[WA,'<div class="pd-msg">👋 Hola Wendy Woo, no olvides tu cita de hoy a las 10:30 a.m. en Franquicias Podologs.<small>Mensaje automático de iCita</small></div>'],
-[PN,'<div class="pd-pan"><b style="font-size:15px">Citas de hoy</b><div class="r" style="margin-top:8px"><span>10:30 · Wendy Woo</span><span class="pd-st t">Tarjeta</span></div><div class="r"><span>11:15 · Cliente 2</span><span class="pd-st e">Efectivo</span></div><div class="r"><span>12:45 · Cliente 3</span><span class="pd-st t">Tarjeta</span></div><div class="r"><span>16:00 · Cliente 4</span><span class="pd-st n">No asistió</span></div><div class="r"><b>Total del día</b><b>$1,730</b></div></div>']];
+RS('<b>Quiropodia · 45 min · $450</b><div style="color:#666">Diciembre 2026</div>'+cal+slots)+RS('<div class="pd-fld"><small>Tu nombre</small>Wendy Woo</div><div class="pd-fld"><small>Teléfono</small>55 1122 3344</div><div class="pd-fld"><small>Correo</small>correo@ejemplo.com</div><div class="pd-fld"><small>Notas</small>Primera visita</div><div class="pd-qb" style="margin-top:0"><span style="background:#111;color:#fff;border-color:#111">Pagar con tarjeta</span><span>Efectivo en sucursal</span></div><div class="pd-btn">Reservar</div>'),
+RS('<div class="pd-chk"></div><b style="text-align:center;font-size:15px">Tu cita está programada</b><div style="text-align:center;color:#777;font-size:11px">Te enviamos un correo con los detalles.</div><dl class="pd-kv"><dt>Qué</dt><dd>Quiropodia</dd><dt>Cuándo</dt><dd>Jueves 17 dic, 10:30 a.m.</dd><dt>Dónde</dt><dd>Sucursal CDMX</dd><dt>Pago</dt><dd>Pagado con tarjeta</dd></dl>')+ML('<div class="pd-inbox new"><span>✉</span><div><b>Se ha programado un nuevo evento</b><span>Quiropodia · jueves 17, 10:30 a.m.</span></div></div><div class="pd-mail2"><span class="pd-tag s-c">Confirmado</span><b style="display:block;margin:8px 0">Se ha programado un nuevo evento</b><dl class="pd-kv"><dt>Qué</dt><dd>Quiropodia (Pagado con tarjeta)</dd><dt>Cuándo</dt><dd>Jueves 17 de diciembre, 10:30 a.m.</dd><dt>Quién</dt><dd>Franquicias Podologs y Wendy Woo</dd><dt>Dónde</dt><dd>Sucursal CDMX</dd><dt>Notas</dt><dd>Primera visita</dd></dl><div style="color:#888;font-size:10.5px;margin-top:8px">Tu cita estará sujeta a confirmación por WhatsApp.</div></div>'),
+WA('<div class="pd-wm">📅 Hola Wendy Woo, te recordamos tu cita en Franquicias Podologs el 17 de diciembre a las 10:30 a.m. Responde con uno de los botones para confirmar, reprogramar o cancelar.<small>Mensaje automático de iCita</small><div class="q"><span>Confirmar</span><span>Cancelar</span><span>Reprogramar</span></div></div>')+PC(citas('<span class="pd-tag s-r">Recordatorio enviado</span>')),
+WA('<div class="pd-wm me">Confirmar</div><div class="pd-wm">Gracias por confirmar tu cita 😊 Te esperamos en Franquicias Podologs. Para tu mejor atención: ⏰ llega 10 minutos antes, 👟 usa calzado cómodo y 💊 si tomas medicamentos, avísale a tu podólogo. ¡Hasta pronto!</div>')+PC(citas('<span class="pd-tag s-c">Confirmada</span>')),
+WA('<div class="pd-wm">⏰ Hola Wendy Woo, tu cita en Franquicias Podologs es mañana a las 10:30 a.m.<small>Triple Recordatorio · extra</small></div>')+PC(citas('<span class="pd-tag s-c">Confirmada</span>')),
+WA('<div class="pd-wm">👋 Hola Wendy Woo, no olvides tu cita de hoy a las 10:30 a.m. en Franquicias Podologs.<small>Mensaje automático de iCita</small></div>')+PC(citas('<span class="pd-tag s-c">Confirmada</span>')),
+PC('<table class="pd-tb"><tr><th>Hora</th><th>Cliente</th><th>Monto</th><th>Estado</th></tr><tr class="hl"><td>10:30</td><td>Wendy Woo</td><td>$450</td><td><span class="pd-tag s-c">Pagada · tarjeta</span></td></tr><tr><td>11:15</td><td>Cliente 2</td><td>$450</td><td><span class="pd-tag s-e">Efectivo registrado</span></td></tr><tr><td>12:45</td><td>Cliente 3</td><td>$520</td><td><span class="pd-tag s-c">Pagada · tarjeta</span></td></tr><tr><td>16:00</td><td>Cliente 4</td><td>$380</td><td><span class="pd-tag s-n">No asistió</span></td></tr></table><div class="pd-fr" style="margin-top:4px"><b>Cobrado hoy</b><b>$1,420</b></div><div style="color:#777;font-size:10.5px">El efectivo lo registra tu recepción con un toque.</div>')+PF(fin)];
+function show(i){cur=i;L.forEach(function(x,k){x.classList.toggle('on',k===i)});duo.innerHTML=S[i]}
 var cur=0,timer,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function show(i){cur=i;L.forEach(function(x,k){x.classList.toggle('on',k===i)});top.innerHTML=S[i][0];body.innerHTML=S[i][1];body.style.animation='none';void body.offsetWidth;body.style.animation=''}
 function auto(){clearInterval(timer);if(!reduce)timer=setInterval(function(){show((cur+1)%S.length)},5200)}
 L.forEach(function(x,k){x.querySelector('button').addEventListener('click',function(){show(k);auto()})});
 show(0);

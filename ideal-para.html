@@ -148,13 +148,130 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 </head>
 <body>
 <nav><div><a class="logo" href="/" aria-label="iCita, inicio"><img src="/logo.svg" alt="iCita" width="82" height="30"></a><span><a href="/">Home</a><a href="/producto">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/por-que-icita">Por qué iCita</a><a href="/precios">Precios</a><a href="/preguntas">Preguntas</a><a class="btn" href="/precios">Contratar</a></span></div></nav>
-<section id="ideal-para">
-  <div class="wrap">
-    <h1 class="pt">Del consultorio más pequeño al negocio más grande.</h1>
-    <p class="sub">Desde una psicóloga independiente hasta una inmobiliaria internacional.</p>
-    <div class="pills"><span>Podólogos</span><span>Uñas y salones</span><span>Barberías</span><span>Psicólogos</span><span>Consultorios</span><span>Clínicas</span><span>Spas</span><span>Estudios</span><span>Asesores</span><span>Inmobiliarias</span><span>Despachos</span></div>
+<style>
+.wrap{max-width:1180px}.fcols,.copy{max-width:1180px}
+.ip-gold{background:#ffd23f!important;color:#111!important;font-weight:600}
+.ip-wa{background:#25d366!important;color:#06361c!important;font-weight:600}
+.ip-ey{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#b0101f;margin-bottom:10px}
+.ip-hero{padding-top:84px!important}
+.ip-hero h1{font-size:clamp(42px,6.4vw,80px);line-height:1.02;letter-spacing:-.05em;font-weight:700;margin:0 0 18px;max-width:15ch}
+.ip-hero .sub{margin-bottom:28px}
+.ip-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.ip-chips button{font:inherit;font-size:16px;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:980px;padding:10px 18px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:.2s}
+.ip-chips button:hover{border-color:#0f3b2c}
+.ip-chips button[aria-pressed=true]{background:#0f3b2c;border-color:#0f3b2c;color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,59,44,.25)}
+.ip-show{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:stretch}
+.ip-l{background:var(--card);border:1.5px solid var(--line);border-radius:32px;padding:34px;animation:ipin .45s ease}
+.ip-r{background:radial-gradient(120% 90% at 20% 0%,#1d6a4d,#0f3b2c 60%,#0a2a1f);border-radius:32px;padding:30px;display:flex;flex-direction:column;gap:14px;color:#111;animation:ipin .45s .08s ease both}
+@keyframes ipin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ip-l .em{font-size:44px;line-height:1;display:block;margin-bottom:12px}
+.ip-l h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 8px;max-width:none}
+.ip-l>p{color:var(--mute);font-size:17px;margin:0 0 22px;line-height:1.45}
+.ip-l h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 10px}
+.ip-pain{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.ip-pain li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.ip-pain li b{flex:none;width:24px;height:24px;border-radius:50%;background:#ffd23f;color:#111;display:grid;place-items:center;font-size:12px}
+.ip-plan{display:flex;gap:12px;align-items:center;background:var(--alt);border-radius:16px;padding:14px 16px;font-size:15px}
+.ip-plan b{font-size:17px}
+.ip-c{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.2);font-size:14px;line-height:1.42}
+.ip-c small{display:block;font-size:11.5px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.ip-sv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eee}
+.ip-sv:first-of-type{border:0}
+.ip-sv span{color:#666}
+.ip-wm{background:#e7f6dc;border-radius:12px 12px 12px 4px;padding:10px 12px}
+.ip-cap{color:#cde8da;font-size:13px;text-align:center;margin-top:auto}
+/* tamaños */
+.ip-sz{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ip-s{background:var(--card);border-radius:28px;padding:30px;display:flex;flex-direction:column}
+.ip-s em{font-style:normal;font-size:36px;display:block;margin-bottom:12px}
+.ip-s h3{font-size:24px;margin:0 0 6px;letter-spacing:-.02em}
+.ip-s>p{color:var(--mute);font-size:16px;margin:0 0 16px}
+.ip-s ul{margin:0 0 18px;padding-left:18px;color:var(--mute);font-size:15.5px;line-height:1.5}
+.ip-s .tag{margin-top:auto;align-self:flex-start;background:#e3f6ea;color:#0d7a45;font-weight:700;font-size:13.5px;border-radius:980px;padding:6px 12px}
+.ip-s.mid{background:#0f3b2c;color:#fff}.ip-s.mid>p,.ip-s.mid ul{color:#cde8da}.ip-s.mid .tag{background:#ffd23f;color:#111}
+/* todos los giros */
+.ip-all{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ip-g{border-radius:22px;padding:20px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;color:#111;border:0;font:inherit;text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ip-g:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.ip-g em{font-style:normal;font-size:34px;line-height:1}
+.ip-g b{font-size:18px;letter-spacing:-.02em;display:block}
+.ip-g small{font-size:13.5px;opacity:.7}
+.ip-more{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:24px 28px}
+.ip-more b{display:block;font-size:20px}.ip-more span{color:var(--mute)}
+.ip-end{background:#0f3b2c!important;color:#fff;text-align:center}
+.ip-end h2{color:#fff;margin:0 auto 16px;max-width:16ch;font-size:clamp(36px,6vw,64px)}
+.ip-end .sub{color:#cde8da;margin:0 auto 34px}
+.ip-end .contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media (max-width:900px){.ip-show,.ip-sz{grid-template-columns:1fr}.ip-all{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.ip-chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-22px;padding:4px 22px 8px 0;scrollbar-width:none}.ip-chips::-webkit-scrollbar{display:none}.ip-chips button{flex:none}.ip-l,.ip-r,.ip-s{padding:24px}.ip-chips button{font-size:15px;padding:9px 14px}}
+</style>
+
+<section class="ip-hero">
+ <div class="wrap">
+  <span class="ip-ey">Ideal para</span>
+  <h1 class="pt">Hecho para negocios que viven de sus citas.</h1>
+  <p class="sub">Elige tu giro y mira cómo se vería iCita en tu negocio.</p>
+  <div class="ip-chips" id="ipC" role="group" aria-label="Elige tu giro"></div>
+  <div class="ip-show" id="ipS" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="alt" id="tamano">
+ <div class="wrap">
+  <h2>Del consultorio más pequeño a la cadena con sucursales.</h2>
+  <p class="sub">iCita crece contigo sin cambiar de sistema.</p>
+  <div class="ip-sz">
+   <div class="ip-s"><em>🧑‍⚕️</em><h3>Atiendes tú solo</h3><p>Un profesional, una agenda.</p><ul><li>Tus clientes reservan y pagan solos.</li><li>Dejas de confirmar citas por mensaje.</li><li>Ves cuánto entró en tu panel.</li></ul><span class="tag">Muchos empiezan con iCita Start</span></div>
+   <div class="ip-s mid"><em>👥</em><h3>Tienes un equipo</h3><p>Varios profesionales atendiendo al mismo tiempo.</p><ul><li>Una agenda por cada profesional.</li><li>Tu recepción registra el efectivo con un toque.</li><li>Ves qué servicios y quién vende más.</li></ul><span class="tag">De 2 a 5 agendas incluidas</span></div>
+   <div class="ip-s"><em>🏢</em><h3>Tienes sucursales</h3><p>Una cadena o franquicia.</p><ul><li>Cada sucursal con su propia suscripción.</li><li>Desde la segunda, el Onboarding va a mitad de precio.</li><li>Con 3 o más, te armamos un plan a tu medida.</li></ul><span class="tag">Plan personalizado</span></div>
   </div>
-</section><section class="cta alt"><div class="wrap"><h2>Si vives de las citas, iCita es para ti.</h2><p class="sub">Elige tu plan y lo dejamos funcionando.</p><div class="contact"><a class="btn" href="/precios">Ver precios</a><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20iCita">Hablar por WhatsApp</a></div></div></section>
+ </div>
+</section>
+
+<section id="giros">
+ <div class="wrap">
+  <h2>Funciona en cualquier negocio que da citas.</h2>
+  <p class="sub">Toca tu giro para verlo arriba.</p>
+  <div class="ip-all" id="ipA"></div>
+  <div class="ip-more"><div><b>¿Tu giro no está aquí?</b><span>Si das citas, iCita te sirve. Cuéntanos de tu negocio.</span></div><a class="btn ip-wa" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20%C2%BFiCita%20me%20sirve%20para%20mi%20negocio%3F">Pregúntanos por WhatsApp</a></div>
+ </div>
+</section>
+
+<section class="ip-end">
+ <div class="wrap">
+  <h2>Si vives de las citas, iCita es para ti.</h2>
+  <p class="sub">Elige tu plan y lo dejamos funcionando en unos 7 días hábiles.</p>
+  <div class="contact"><a class="btn ip-gold" href="/precios">Ver planes</a><a class="btn ip-wa" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20iCita">Escríbenos por WhatsApp</a></div>
+ </div>
+</section>
+
+<script>
+(function(){
+var G=[
+{e:'🦶',n:'Podólogos',bg:'#ffe1dc',b:'Consultorio de podología',d:'Tus pacientes agendan su quiropodia o su revisión desde el celular y pagan al reservar.',s:[['Quiropodia','45 min','$450'],['Uña encarnada','30 min','$380'],['Pie diabético','60 min','$520']],i:'llega 10 minutos antes, ven con los pies limpios y usa calzado cómodo.',p:['Pacientes que no llegan y dejan el horario vacío.','Confirmar cada cita por mensaje.','Saber cuánto entró en efectivo y cuánto con tarjeta.']},
+{e:'💅',n:'Uñas y salones',bg:'#ffe4f1',b:'Salón de uñas',d:'Tus clientas eligen servicio y horario, y pagan desde que reservan.',s:[['Gelish manos','60 min','$350'],['Acrílico','120 min','$650'],['Pedicure spa','60 min','$400']],i:'llega 5 minutos antes y, si traes esmalte, avísanos para retirarlo.',p:['Clientas que apartan por mensaje y no llegan.','Responder "¿tienes lugar hoy?" todo el día.','Horarios largos que se pierden si cancelan tarde.']},
+{e:'💈',n:'Barberías',bg:'#e3ecff',b:'Barbería',d:'Tus clientes eligen barbero y horario sin llamar ni esperar turno.',s:[['Corte','40 min','$250'],['Corte y barba','60 min','$350'],['Barba','30 min','$180']],i:'llega 5 minutos antes para respetar tu turno y el de los demás.',p:['La fila y los clientes que se van por esperar.','Cada barbero con su propia agenda.','Saber cuánto vendió cada quien.']},
+{e:'🧠',n:'Psicólogos',bg:'#eae3ff',b:'Consultorio de psicología',d:'Tus pacientes agendan su sesión y la pagan antes, sin hablar de dinero en consulta.',s:[['Sesión individual','50 min','$700'],['Sesión de pareja','80 min','$1,000'],['Primera consulta','60 min','$600']],i:'si tu sesión es en línea, busca un lugar tranquilo y conéctate 5 minutos antes.',p:['Cobrar al final de la sesión, que es incómodo.','Pacientes que cancelan el mismo día.','Coordinar horarios por mensaje.']},
+{e:'🦷',n:'Dentistas',bg:'#fff3cf',b:'Consultorio dental',d:'Tus pacientes agendan limpieza o revisión y les llegan sus recordatorios.',s:[['Limpieza','45 min','$600'],['Revisión','30 min','$400'],['Blanqueamiento','90 min','$2,500']],i:'llega 10 minutos antes y trae tus radiografías si las tienes.',p:['Horarios vacíos por pacientes que olvidan su cita.','Llamar uno por uno para confirmar.','Anticipos que se quedan en el aire.']},
+{e:'🩺',n:'Consultorios y clínicas',bg:'#dff5e9',b:'Clínica',d:'Cada médico con su agenda, y tus pacientes reservan con quien necesitan.',s:[['Consulta general','30 min','$500'],['Consulta de especialidad','40 min','$900'],['Seguimiento','20 min','$400']],i:'llega 15 minutos antes y trae tus estudios o recetas anteriores.',p:['Varios médicos y una sola recepción.','Faltas que no se pueden cubrir.','Saber cuánto entra por consultorio.']},
+{e:'🧖',n:'Spas y estéticas',bg:'#dcf3f7',b:'Spa',d:'Tus clientes reservan su masaje o facial y pagan al agendar.',s:[['Masaje relajante','60 min','$700'],['Facial','50 min','$600'],['Paquete spa','120 min','$1,400']],i:'llega 15 minutos antes para cambiarte y relajarte.',p:['Cabinas vacías por cancelaciones tarde.','Paquetes largos que no se pagan por adelantado.','Confirmar por mensaje uno por uno.']},
+{e:'👁️',n:'Pestañas y cejas',bg:'#fde6d8',b:'Estudio de pestañas',d:'Tus clientas agendan su aplicación o retoque y pagan desde que reservan.',s:[['Pestañas clásicas','120 min','$700'],['Retoque','60 min','$400'],['Laminado de cejas','45 min','$450']],i:'llega sin maquillaje en los ojos y sin rímel.',p:['Citas largas que se pierden si no llegan.','Clientas que olvidan su retoque.','Apartados de palabra.']},
+{e:'💼',n:'Asesores y despachos',bg:'#ececec',b:'Despacho',d:'Tus clientes agendan su asesoría, y si cobras la consulta, la pagan al reservar.',s:[['Asesoría inicial','60 min','$800'],['Seguimiento','30 min','$500'],['Revisión de documentos','45 min','$700']],i:'ten a la mano los documentos que vamos a revisar.',p:['Correos y llamadas para cuadrar horarios.','Consultas que no se cobran.','Clientes que no llegan.']},
+{e:'🏠',n:'Inmobiliarias',bg:'#e6eef8',b:'Inmobiliaria',d:'Tus interesados agendan la visita a la propiedad y les llega su recordatorio.',s:[['Visita a departamento','30 min','Sin costo'],['Visita a casa','45 min','Sin costo'],['Asesoría de crédito','60 min','Sin costo']],i:'llega puntual a la dirección y trae una identificación.',p:['Visitas a las que nadie llega.','Asesores esperando sin saber si van a llegar.','Cuadrar horarios por WhatsApp.']}
+];
+var C=document.getElementById('ipC'),S=document.getElementById('ipS'),A=document.getElementById('ipA');
+C.innerHTML=G.map(function(g,k){return '<button type="button" data-g="'+k+'" aria-pressed="'+(k===0)+'"><span>'+g.e+'</span>'+g.n+'</button>'}).join('');
+A.innerHTML=G.map(function(g,k){return '<button type="button" class="ip-g" data-g="'+k+'" style="background:'+g.bg+'"><em>'+g.e+'</em><span><b>'+g.n+'</b><small>'+g.p[0]+'</small></span></button>'}).join('');
+function show(k){var g=G[k];C.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.g===k)});
+ S.innerHTML='<div class="ip-l"><span class="em">'+g.e+'</span><h2>iCita para '+g.n.toLowerCase()+'</h2><p>'+g.d+'</p><h3>Lo que resuelve</h3><ul class="ip-pain">'+g.p.map(function(x){return '<li><b>✓</b><span>'+x+'</span></li>'}).join('')+'</ul><div class="ip-plan">💡 <span><b>Tus clientes reservan solos, pagan al agendar y no se te olvida nadie.</b></span></div></div>'+
+ '<div class="ip-r"><div class="ip-c"><small>Así se ve tu página de reserva · Ejemplo</small><b style="display:block;margin-bottom:6px">'+g.b+'</b>'+g.s.map(function(s){return '<div class="ip-sv"><span>'+s[0]+' · '+s[1]+'</span><b>'+s[2]+'</b></div>'}).join('')+'</div>'+
+ '<div class="ip-c"><small>WhatsApp · Al confirmar</small><div class="ip-wm">Gracias por confirmar tu cita 😊 Para tu mejor atención: '+g.i+'</div></div><div class="ip-cap">Servicios, precios e indicaciones de ejemplo: los configuramos con los tuyos.</div></div>'}
+C.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.g)});
+A.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;show(+b.dataset.g);document.querySelector('.ip-hero').scrollIntoView({behavior:'smooth'})});
+show(0);
+})();
+</script>
+
 <footer><div class="fcols"><div><a class="logo" href="/" aria-label="iCita, inicio" style="margin-bottom:10px"><img src="/logo.svg" alt="iCita"></a><div>Una vez que entras, dejas de perder citas.</div></div>
 <div><h4>Producto</h4><a href="/producto">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/precios">Precios</a></div>
 <div><h4>Empresa</h4><a href="/por-que-icita">Por qué iCita</a><a href="/ideal-para">Ideal para</a><a href="/preguntas">Preguntas frecuentes</a><a href="/contacto">Contacto</a></div>

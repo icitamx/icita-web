@@ -148,40 +148,258 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 </head>
 <body>
 <nav><div><a class="logo" href="/" aria-label="iCita, inicio"><img src="/logo.svg" alt="iCita" width="82" height="30"></a><span><a href="/">Home</a><a href="/producto" aria-current="page">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/por-que-icita">Por qué iCita</a><a href="/precios">Precios</a><a href="/preguntas">Preguntas</a><a class="btn" href="/precios">Contratar</a></span></div></nav>
-<section id="producto">
-  <div class="wrap">
-    <h1 class="pt">Todo el ciclo de la cita, en un solo lugar.</h1>
-    <p class="sub">Tus clientes agendan solos. Tú te dedicas a atenderlos.</p>
-    <div class="grid">
-      <div class="tile"><h3>Reserva en línea</h3><p>Enlaces de reserva con tu marca, y las citas se registran solas en tu base de datos.</p></div>
-      <div class="tile"><h3>Cobros con Stripe</h3><p>Tus clientes pagan en línea al reservar, o en persona. Todo queda en el mismo registro.</p></div>
-      <div class="tile"><h3>Recordatorios por WhatsApp</h3><p>Confirmaciones y recordatorios automáticos que tus clientes pueden responder con un toque.</p></div>
-    </div>
-    <div class="split">
-      <div>
-        <h2 style="font-size:clamp(28px,4.5vw,44px)">Tu dinero, claro de un vistazo.</h2>
-        <p class="sub" style="margin-bottom:0">Cada dueño ve lo que ha cobrado por tarjeta y en efectivo, lo que falta por cobrar y qué citas se perdieron.</p>
-      </div>
-      <div class="dash">
-        <div class="tabs" role="group" aria-label="Periodo">
-          <button data-p="s" aria-pressed="true">Semana</button>
-          <button data-p="m" aria-pressed="false">Mes</button>
-        </div>
-        <div class="dh">Ingresos · Consultorio Aurora</div>
-        <div class="amount" data-k="ing"></div>
-        <div class="kpis">
-          <div><small>Tarjeta (Stripe)</small><b data-k="tj"></b></div>
-          <div><small>Efectivo</small><b data-k="ef"></b></div>
-          <div><small>Citas pagadas</small><b data-k="cp"></b></div>
-          <div><small>Ticket promedio</small><b data-k="tk"></b></div>
-          <div><small>Canceladas</small><b data-k="ca"></b></div>
-          <div><small>No asistieron</small><b data-k="na"></b></div>
-        </div>
-        <div class="note">Datos de ejemplo.</div>
-      </div>
-    </div>
+<style>
+.wrap{max-width:1180px}
+.fcols,.copy{max-width:1180px}
+.pd-hero{padding-top:84px!important}
+.pd-hg{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.pd-hero h1{font-size:clamp(42px,6.4vw,80px);line-height:1.02;letter-spacing:-.05em;font-weight:700;margin:0 0 20px;max-width:12ch}
+.pd-hero .sub{margin-bottom:32px}
+.pd-btns{display:flex;gap:12px;flex-wrap:wrap}
+.pd-gold{background:#ffd23f!important;color:#111!important;font-weight:600}
+.pd-wa{background:#25d366!important;color:#06361c!important;font-weight:600}
+.pd-stage{position:relative;height:460px;border-radius:32px;background:linear-gradient(150deg,#0f3b2c,#1a5a42);overflow:hidden}
+.pd-stage::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,63,.25),transparent 70%)}
+.pd-c{position:absolute;background:#fff;color:#111;border-radius:20px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:14px;animation:pdfl 7s ease-in-out infinite}
+.pd-c small{display:block;color:#6b6b6b;font-size:12px;margin-bottom:6px}
+.pd-c1{left:7%;top:9%;width:58%}.pd-c2{right:6%;top:38%;width:56%;animation-delay:-2.3s}.pd-c3{left:10%;bottom:8%;width:52%;animation-delay:-4.6s}
+@keyframes pdfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pd-sl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pd-sl span{border:1px solid #e3e3e3;border-radius:9px;padding:7px 0;text-align:center;font-weight:600;font-size:12.5px}
+.pd-sl span.on{background:#111;color:#fff;border-color:#111}.pd-sl span.off{color:#bbb;text-decoration:line-through}
+.pd-bub{background:#e7f6dc;border-radius:12px 12px 12px 4px;padding:9px 11px;line-height:1.4;font-size:13px}
+.pd-qb{display:grid;gap:5px;margin-top:8px}
+.pd-qb span{border:1px solid #d7e9dd;border-radius:9px;text-align:center;padding:6px;font-weight:600;color:#0d7a45;font-size:12.5px}
+.pd-ok{display:flex;gap:12px;align-items:center}
+.pd-ok i{flex:none;width:34px;height:34px;border-radius:50%;background:#18a957;display:grid;place-items:center}
+.pd-ok i::after{content:"";width:11px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.pd-ok b{display:block;font-size:15px}.pd-ok span{color:#6b6b6b;font-size:12.5px}
+/* recorrido */
+.pd-tl{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
+.pd-steps{list-style:none;margin:0;padding:0;position:relative}
+.pd-steps::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.pd-steps li{position:relative;padding:0 0 6px 56px}
+.pd-steps button{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;padding:14px 18px;border-radius:18px;transition:background .25s}
+.pd-steps button:focus-visible{outline:3px solid var(--ink)}
+.pd-steps li::before{content:attr(data-n);position:absolute;left:0;top:10px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);border:2px solid var(--line);color:var(--mute);transition:.25s;z-index:1}
+.pd-steps li.on::before{background:#0f3b2c;border-color:#0f3b2c;color:#ffd23f}
+.pd-steps li.on button{background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.pd-when{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#b0101f;margin-bottom:3px}
+.pd-when em{font-style:normal;background:#ffd23f;color:#111;border-radius:980px;padding:1px 8px;margin-left:6px;text-transform:none;letter-spacing:0}
+.pd-steps h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.pd-steps p{margin:4px 0 0;color:var(--mute);font-size:15.5px;display:none}
+.pd-steps li.on p{display:block}
+.pd-phone{position:sticky;top:110px;background:#111;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.pd-scr{background:#efeae2;border-radius:34px;min-height:560px;overflow:hidden;display:flex;flex-direction:column;color:#111}
+.pd-top{background:#0f3b2c;color:#fff;padding:18px 18px 12px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.pd-top i{width:32px;height:32px;border-radius:50%;background:#fff;color:#0f3b2c;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
+.pd-top small{display:block;font-weight:400;font-size:11.5px;opacity:.75}
+.pd-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1;font-size:14px;animation:pdin .45s ease}
+@keyframes pdin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pd-msg{background:#fff;border-radius:14px 14px 14px 4px;padding:11px 13px;line-height:1.42;box-shadow:0 1px 1px rgba(0,0,0,.08);max-width:92%}
+.pd-msg.me{align-self:flex-end;background:#d9fdd3;border-radius:14px 14px 4px 14px}
+.pd-msg small{display:block;color:#8a8a8a;font-size:11px;margin-top:5px}
+.pd-msg .pd-qb span{border-color:#e6e6e6;color:#0d7a45;background:#fff}
+.pd-mail{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pd-mail h4{margin:0 0 4px;font-size:16px}
+.pd-mail .tag{display:inline-block;font-size:11px;font-weight:700;color:#0d7a45;background:#e3f6ea;border-radius:6px;padding:2px 7px;margin-bottom:10px}
+.pd-mail dl{margin:0;display:grid;grid-template-columns:62px 1fr;gap:8px 10px;font-size:13px}
+.pd-mail dt{font-weight:700}.pd-mail dd{margin:0;color:#444}
+.pd-pan{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pd-pan .r{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #eee;font-size:13.5px}
+.pd-pan .r:first-of-type{border:0}
+.pd-st{font-size:11.5px;font-weight:700;border-radius:980px;padding:3px 9px}
+.pd-st.t{background:#e3f6ea;color:#0d7a45}.pd-st.e{background:#fff3cf;color:#7a5a00}.pd-st.n{background:#ffe3e1;color:#c4231a}
+/* funciones */
+.pd-feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:96px}
+.pd-feat:last-child{margin-bottom:0}
+.pd-feat.rev .pd-vis{order:-1}
+.pd-feat h3{font-size:clamp(28px,3.6vw,42px);line-height:1.06;letter-spacing:-.04em;margin:0 0 14px}
+.pd-feat>div>p{font-size:19px;color:var(--mute);margin:0 0 20px;line-height:1.45}
+.pd-feat ul{list-style:none;margin:0;padding:0}
+.pd-feat li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.4}
+.pd-feat li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:#ffd23f;color:#111;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.pd-vis{border-radius:32px;padding:40px 34px;min-height:380px;display:flex;align-items:center;justify-content:center}
+.pd-vis .pd-c{position:static;animation:none;width:100%;max-width:380px;padding:20px 22px;font-size:14.5px}
+.pd-v1{background:#ff6b5a}.pd-v2{background:#18a957}.pd-v3{background:#dff5e9}.pd-v4{background:#111}.pd-v5{background:#eae3ff}
+.pd-row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #eee;font-size:14px}
+.pd-row:first-of-type{border:0}
+.pd-tot{font-size:34px;font-weight:700;letter-spacing:-.04em;margin:2px 0 12px}
+.pd-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-bottom:8px}
+.pd-bar i:first-child{background:#111;flex:73}.pd-bar i:last-child{background:#18a957;flex:27}
+.pd-ag{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pd-ag div{border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600}
+.pd-ag small{display:block;font-weight:500;color:#555;margin:2px 0 0}
+/* quién */
+.pd-who{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pd-w{background:var(--card);border-radius:28px;padding:32px}
+.pd-w em{font-style:normal;font-size:40px;line-height:1;display:block;margin-bottom:16px}
+.pd-w h3{font-size:24px;letter-spacing:-.02em;margin:0 0 12px}
+.pd-w ul{margin:0;padding-left:18px;color:var(--mute);font-size:16px;line-height:1.5}
+.pd-w li{margin-bottom:6px}
+/* instalación */
+.pd-inst{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pd-i{border:1px solid var(--line);border-radius:22px;padding:24px}
+.pd-i b{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:-.01em;margin-bottom:6px}
+.pd-i b span{flex:none;width:34px;height:34px;border-radius:10px;background:#0f3b2c;color:#ffd23f;display:grid;place-items:center;font-size:15px}
+.pd-i p{margin:0;color:var(--mute);font-size:15.5px}
+.pd-pill{margin-top:22px;display:inline-flex;gap:10px;align-items:center;background:#fff3cf;color:#5a4300;border-radius:980px;padding:12px 20px;font-weight:600;font-size:16px}
+/* seguridad */
+.pd-sec{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pd-s{background:var(--card);border-radius:24px;padding:28px}
+.pd-s h3{font-size:20px;margin:0 0 8px;letter-spacing:-.02em}
+.pd-s p{margin:0;color:var(--mute);font-size:16px}
+.pd-s a{text-decoration:underline}
+/* cierre */
+.pd-end{background:#0f3b2c!important;color:#fff;text-align:center}
+.pd-end h2{color:#fff;margin:0 auto 16px;max-width:16ch;font-size:clamp(36px,6vw,64px)}
+.pd-end .sub{color:#cde8da;margin:0 auto 34px}
+.pd-end .contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media (max-width:980px){.pd-hg,.pd-tl,.pd-feat{grid-template-columns:1fr}.pd-feat.rev .pd-vis{order:0}.pd-phone{position:static;max-width:380px;margin:0 auto}.pd-who,.pd-sec,.pd-inst{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pd-who,.pd-sec,.pd-inst{grid-template-columns:1fr}.pd-stage{height:420px}.pd-c1{width:72%}.pd-c2{width:70%}.pd-c3{width:66%}.pd-vis{padding:28px 20px;min-height:0}.pd-feat{gap:28px;margin-bottom:64px}.pd-w,.pd-s{padding:26px}}
+@media (prefers-reduced-motion:reduce){.pd-c,.pd-body{animation:none}}
+</style>
+
+<section class="pd-hero">
+ <div class="wrap pd-hg">
+  <div>
+   <h1 class="pt">Agenda, cobra y recuerda. Todo solo.</h1>
+   <p class="sub">iCita se encarga de todo el ciclo de la cita: tu cliente reserva, paga, recibe sus recordatorios por WhatsApp y llega. Tú solo atiendes.</p>
+   <div class="pd-btns"><a class="btn pd-gold" href="/precios">Ver planes</a><a class="btn o" href="/video">Ver cómo funciona</a></div>
   </div>
-</section><section class="cta alt"><div class="wrap"><h2>Elige el plan para tu negocio.</h2><p class="sub">Lo configuramos por ti, con tus horarios y tu logo.</p><div class="contact"><a class="btn" href="/precios">Ver precios</a><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20iCita">Hablar por WhatsApp</a></div></div></section>
+  <div class="pd-stage" aria-hidden="true">
+   <div class="pd-c pd-c1"><small>Elige tu horario · jueves 17</small><div class="pd-sl"><span>9:00</span><span class="off">9:45</span><span class="on">10:30</span><span>11:15</span></div></div>
+   <div class="pd-c pd-c2"><small>WhatsApp · 24 horas antes</small><div class="pd-bub">Hola Wendy Woo, te recordamos tu cita mañana a las 10:30 a.m.</div><div class="pd-qb"><span>Confirmar</span></div></div>
+   <div class="pd-c pd-c3"><div class="pd-ok"><i></i><div><b>Pagado con tarjeta</b><span>Quiropodia · $450 MXN</span></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="recorrido">
+ <div class="wrap">
+  <h2>Así vive una cita con iCita.</h2>
+  <p class="sub">Desde que tu cliente reserva hasta que sale de tu negocio, cada paso pasa solo.</p>
+  <div class="pd-tl">
+   <ol class="pd-steps" id="pdSteps">
+    <li data-n="1" class="on"><button type="button"><span class="pd-when">Al reservar</span><h3>Tu cliente elige su cita</h3><p>Desde tu enlace de reserva escoge servicio, día y hora, y paga con tarjeta o elige pagar en efectivo en tu negocio. Sin descargar ninguna app.</p></button></li>
+    <li data-n="2"><button type="button"><span class="pd-when">Al instante</span><h3>Le llega su confirmación por correo</h3><p>Con la fecha, la hora, la dirección, sus notas y si ya pagó con tarjeta o pagará en efectivo.</p></button></li>
+    <li data-n="3"><button type="button"><span class="pd-when">24 horas antes</span><h3>Recordatorio por WhatsApp</h3><p>Con botones para confirmar, cancelar o reprogramar en un toque. Si cancela, el horario se libera para otro cliente.</p></button></li>
+    <li data-n="4"><button type="button"><span class="pd-when">Al confirmar</span><h3>Recibe tus indicaciones</h3><p>Le llega el mensaje con lo que tú quieras que sepa antes de llegar: llegar unos minutos antes, qué traer o cómo prepararse.</p></button></li>
+    <li data-n="5"><button type="button"><span class="pd-when">12 horas antes <em>Extra</em></span><h3>Triple Recordatorio</h3><p>Si lo agregas a tu plan, le llega un aviso más entre el de 24 horas y el último.</p></button></li>
+    <li data-n="6"><button type="button"><span class="pd-when">2 horas y media antes</span><h3>Último recordatorio</h3><p>Un aviso final para que no se le olvide su cita.</p></button></li>
+    <li data-n="7"><button type="button"><span class="pd-when">Después de la cita</span><h3>Todo queda en tu panel</h3><p>Ves qué se pagó con tarjeta, qué registró tu recepción en efectivo y quién no asistió.</p></button></li>
+   </ol>
+   <div class="pd-phone" aria-live="polite"><div class="pd-scr"><div class="pd-top" id="pdTop"></div><div class="pd-body" id="pdBody"></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="funciones">
+ <div class="wrap">
+  <h2>Cada función, a detalle.</h2>
+  <p class="sub">Todo lo que incluye iCita, sin letras chiquitas.</p>
+
+  <div class="pd-feat">
+   <div><h3>Reserva en línea</h3><p>Tu cliente agenda solo, a cualquier hora, desde el celular.</p>
+    <ul><li>Tu enlace de reserva con el nombre de tu negocio.</li><li>Tus servicios con su duración y su precio.</li><li>Solo ve los horarios que tienes libres.</li><li>Sin descargar ninguna app ni crear cuenta.</li></ul></div>
+   <div class="pd-vis pd-v1"><div class="pd-c"><small>Franquicias Podologs · Sucursal CDMX</small><div class="pd-row"><span>Quiropodia · 45 min</span><b>$450</b></div><div class="pd-row"><span>Uña enterrada · 30 min</span><b>$380</b></div><div class="pd-row" style="margin-bottom:10px"><span>Pie diabético · 60 min</span><b>$520</b></div><div class="pd-sl"><span>9:00</span><span class="off">9:45</span><span class="on">10:30</span><span>11:15</span></div></div></div>
+  </div>
+
+  <div class="pd-feat rev">
+   <div><h3>Cobros con tarjeta y en efectivo</h3><p>Quien paga al reservar, llega. Y todo tu dinero queda en un solo lugar.</p>
+    <ul><li>Tu cliente paga con tarjeta al agendar, a través de Stripe.</li><li>Si prefiere pagar en tu negocio, elige efectivo en sucursal.</li><li>Tu recepción registra el efectivo con un toque.</li><li>Tarjeta y efectivo quedan en el mismo registro.</li></ul></div>
+   <div class="pd-vis pd-v2"><div class="pd-c"><div class="pd-row"><span>Quiropodia</span><b>$450 MXN</b></div><div class="pd-ok" style="margin-top:10px;background:#f3faf6;border-radius:14px;padding:12px"><i></i><div><b>Pagado con tarjeta</b><span>Wendy Woo · jueves 17, 10:30 a.m.</span></div></div></div></div>
+  </div>
+
+  <div class="pd-feat">
+   <div><h3>Recordatorios por WhatsApp</h3><p>Tus clientes contestan con un toque y tú dejas de confirmar uno por uno.</p>
+    <ul><li>Recordatorio 24 horas antes con botones para confirmar, cancelar o reprogramar.</li><li>Tus indicaciones personalizadas cuando confirma.</li><li>Último aviso 2 horas y media antes.</li><li>Hasta 2 reprogramaciones con recordatorios automáticos.</li><li>Triple Recordatorio opcional, 12 horas antes.</li></ul></div>
+   <div class="pd-vis pd-v3"><div class="pd-c"><small>WhatsApp · iCita</small><div class="pd-bub">Hola Wendy Woo, te recordamos tu cita en Franquicias Podologs mañana a las 10:30 a.m. Responde con uno de los botones.</div><div class="pd-qb"><span>Confirmar</span><span>Cancelar</span><span>Reprogramar</span></div></div></div>
+  </div>
+
+  <div class="pd-feat rev">
+   <div><h3>Tu panel de dinero</h3><p>Sabes cuánto entró, cómo entró y qué se perdió, sin hacer cuentas.</p>
+    <ul><li>Lo cobrado con tarjeta y lo registrado en efectivo.</li><li>Tus servicios más pedidos.</li><li>Citas canceladas y clientes que no asistieron.</li><li>Por semana o por mes.</li></ul></div>
+   <div class="pd-vis pd-v4"><div class="pd-c"><small>Ingresos de la semana · Datos de ejemplo</small><div class="pd-tot">$12,850</div><div class="pd-bar"><i></i><i></i></div><div class="pd-row"><span>Tarjeta</span><b>$9,350</b></div><div class="pd-row"><span>Efectivo</span><b>$3,500</b></div><div class="pd-row"><span>No asistieron</span><b>1</b></div></div></div>
+  </div>
+
+  <div class="pd-feat">
+   <div><h3>Agendas y sucursales</h3><p>Crece sin cambiar de sistema.</p>
+    <ul><li>Cada agenda puede ser un profesional o un consultorio.</li><li>De 1 a 5 agendas incluidas, según tu plan.</li><li>Puedes sumar agendas extra a tu plan.</li><li>Cada suscripción cubre una sucursal. Desde la segunda, el Onboarding va a mitad de precio.</li></ul></div>
+   <div class="pd-vis pd-v5"><div class="pd-c"><small>Agendas · Sucursal CDMX</small><div class="pd-ag"><div style="background:#ffe1dc">Podólogo 1<small>8 citas hoy</small></div><div style="background:#dff5e9">Podólogo 2<small>6 citas hoy</small></div><div style="background:#e3ecff">Consultorio 3<small>5 citas hoy</small></div><div style="background:#f1f1f1;color:#777">+ Agenda extra<small>Cuando la necesites</small></div></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="quien">
+ <div class="wrap">
+  <h2>Cada quien hace menos. Tu negocio, más.</h2>
+  <p class="sub">Así se usa iCita en el día a día.</p>
+  <div class="pd-who">
+   <div class="pd-w"><em>👤</em><h3>Tú, el dueño</h3><ul><li>Ves tus ingresos por tarjeta y en efectivo.</li><li>Sabes qué servicios se venden más.</li><li>Ves cancelaciones y faltas.</li><li>Dejas de perseguir clientes.</li></ul></div>
+   <div class="pd-w"><em>🗂️</em><h3>Tu recepción</h3><ul><li>Ya no confirma citas por teléfono.</li><li>Registra los pagos en efectivo con un toque.</li><li>Marca quién no asistió.</li><li>Atiende a quien está en el mostrador.</li></ul></div>
+   <div class="pd-w"><em>📱</em><h3>Tu cliente</h3><ul><li>Reserva a cualquier hora, sin app.</li><li>Paga con tarjeta o en efectivo.</li><li>Confirma, cancela o reprograma desde WhatsApp.</li><li>Recibe tus indicaciones antes de llegar.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="instalacion">
+ <div class="wrap">
+  <h2>No configuras nada. Lo dejamos funcionando.</h2>
+  <p class="sub">Esto incluye el Onboarding y Configuración Integral.</p>
+  <div class="pd-inst">
+   <div class="pd-i"><b><span>1</span>Tu agenda lista</b><p>Configuramos tus servicios, precios y horarios.</p></div>
+   <div class="pd-i"><b><span>2</span>Cobros con tarjeta</b><p>Vinculamos y probamos la pasarela de pagos.</p></div>
+   <div class="pd-i"><b><span>3</span>Tus recordatorios</b><p>Personalizamos tus mensajes de WhatsApp con tus indicaciones.</p></div>
+   <div class="pd-i"><b><span>4</span>Tus citas de hoy, adentro</b><p>Cargamos en el sistema las citas que ya tienes apartadas.</p></div>
+   <div class="pd-i"><b><span>5</span>Tu enlace en todos lados</b><p>Lo ponemos en tu WhatsApp Business, tus redes y Google Maps, y te damos un mensaje de difusión para tus clientes.</p></div>
+   <div class="pd-i"><b><span>6</span>Capacitación en vivo</b><p>Una sesión de 45 minutos el día de la entrega, para ti y tu equipo.</p></div>
+  </div>
+  <div class="pd-pill">⭐ Pagando 3 meses por adelantado, la instalación es gratis.</div>
+ </div>
+</section>
+
+<section class="alt" id="seguridad">
+ <div class="wrap">
+  <h2>Tus datos y los de tus clientes, cuidados.</h2>
+  <p class="sub">Lo básico, bien hecho.</p>
+  <div class="pd-sec">
+   <div class="pd-s"><h3>Pagos con Stripe</h3><p>Los pagos con tarjeta los procesa Stripe de forma cifrada. Nosotros no guardamos tarjetas.</p></div>
+   <div class="pd-s"><h3>Solo mensajes de citas</h3><p>Los mensajes son confirmaciones y recordatorios, nunca promociones, y tus clientes aceptan recibirlos.</p></div>
+   <div class="pd-s"><h3>Con factura</h3><p>Recibes tu CFDI 4.0 en cada mensualidad, para que lo deduzcas. Lee nuestro <a href="/aviso-de-privacidad">Aviso de privacidad</a>.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="pd-end">
+ <div class="wrap">
+  <h2>Tu agenda trabajando sola, desde este mes.</h2>
+  <p class="sub">Elige tu plan y nosotros lo dejamos funcionando. ¿Dudas? Te respondemos por WhatsApp.</p>
+  <div class="contact"><a class="btn pd-gold" href="/precios">Ver planes</a><a class="btn pd-wa" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20iCita">Escríbenos por WhatsApp</a></div>
+ </div>
+</section>
+
+<script>
+(function(){
+var L=document.querySelectorAll('#pdSteps li'),top=document.getElementById('pdTop'),body=document.getElementById('pdBody');if(!L.length)return;
+var WA='<i>iC</i><div>iCita<small>Cuenta de empresa</small></div>',BK='<i>FP</i><div>Franquicias Podologs<small>Reserva tu cita</small></div>',ML='<i>@</i><div>Correo<small>Bandeja de entrada</small></div>',PN='<i>$</i><div>Tu panel<small>Hoy</small></div>';
+var S=[
+[BK,'<div class="pd-mail"><b>Quiropodia · 45 min · $450</b><div style="margin:10px 0 8px;font-size:13px;color:#555">Jueves 17 de diciembre</div><div class="pd-sl"><span>9:00</span><span class="off">9:45</span><span class="on">10:30</span><span>11:15</span><span>12:45</span><span class="off">13:30</span><span>16:00</span><span>16:45</span></div><div class="pd-qb" style="margin-top:14px"><span style="background:#111;color:#fff;border-color:#111">Pagar con tarjeta</span><span>Pagar en efectivo en sucursal</span></div></div>'],
+[ML,'<div class="pd-mail"><span class="tag">Confirmado</span><h4>Se programó tu cita</h4><dl style="margin-top:12px"><dt>Qué</dt><dd>Quiropodia</dd><dt>Cuándo</dt><dd>Jueves 17 de diciembre, 10:30 a.m.</dd><dt>Quién</dt><dd>Franquicias Podologs y Wendy Woo</dd><dt>Dónde</dt><dd>Sucursal CDMX</dd><dt>Pago</dt><dd>Pagado con tarjeta</dd><dt>Notas</dt><dd>Primera visita</dd></dl></div>'],
+[WA,'<div class="pd-msg">📅 Hola Wendy Woo, te recordamos tu cita en Franquicias Podologs el 17 de diciembre a las 10:30 a.m. Responde con uno de los botones para confirmar, reprogramar o cancelar.<small>Mensaje automático de iCita</small><div class="pd-qb"><span>Confirmar</span><span>Cancelar</span><span>Reprogramar</span></div></div>'],
+[WA,'<div class="pd-msg me">Confirmar</div><div class="pd-msg">Gracias por confirmar tu cita 😊 Te esperamos en Franquicias Podologs. Para tu mejor atención: ⏰ llega 10 minutos antes, 👟 usa calzado cómodo y 💊 si tomas medicamentos, avísale a tu podólogo. ¡Hasta pronto!</div>'],
+[WA,'<div class="pd-msg">⏰ Hola Wendy Woo, tu cita en Franquicias Podologs es mañana a las 10:30 a.m. ¡Te esperamos!<small>Triple Recordatorio · extra</small></div>'],
+[WA,'<div class="pd-msg">👋 Hola Wendy Woo, no olvides tu cita de hoy a las 10:30 a.m. en Franquicias Podologs.<small>Mensaje automático de iCita</small></div>'],
+[PN,'<div class="pd-pan"><b style="font-size:15px">Citas de hoy</b><div class="r" style="margin-top:8px"><span>10:30 · Wendy Woo</span><span class="pd-st t">Tarjeta</span></div><div class="r"><span>11:15 · Cliente 2</span><span class="pd-st e">Efectivo</span></div><div class="r"><span>12:45 · Cliente 3</span><span class="pd-st t">Tarjeta</span></div><div class="r"><span>16:00 · Cliente 4</span><span class="pd-st n">No asistió</span></div><div class="r"><b>Total del día</b><b>$1,730</b></div></div>']];
+var cur=0,timer,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){cur=i;L.forEach(function(x,k){x.classList.toggle('on',k===i)});top.innerHTML=S[i][0];body.innerHTML=S[i][1];body.style.animation='none';void body.offsetWidth;body.style.animation=''}
+function auto(){clearInterval(timer);if(!reduce)timer=setInterval(function(){show((cur+1)%S.length)},5200)}
+L.forEach(function(x,k){x.querySelector('button').addEventListener('click',function(){show(k);auto()})});
+show(0);
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)auto();else clearInterval(timer)})},{threshold:.25}).observe(document.getElementById('recorrido'))}else auto();
+})();
+</script>
+
 <footer><div class="fcols"><div><a class="logo" href="/" aria-label="iCita, inicio" style="margin-bottom:10px"><img src="/logo.svg" alt="iCita"></a><div>Una vez que entras, dejas de perder citas.</div></div>
 <div><h4>Producto</h4><a href="/producto">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/precios">Precios</a></div>
 <div><h4>Empresa</h4><a href="/por-que-icita">Por qué iCita</a><a href="/ideal-para">Ideal para</a><a href="/preguntas">Preguntas frecuentes</a><a href="/contacto">Contacto</a></div>
@@ -222,5 +440,49 @@ var v=document.getElementById("demo"),ph=document.getElementById("vph");
 if(v)v.addEventListener("loadedmetadata",function(){ph.style.display="none"});
 })();
 (function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;document.documentElement.classList.add("js");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll("section .wrap > *,.hero > *").forEach(function(e){e.classList.add("rv");io.observe(e)})})();</script>
+<style>
+#xg{position:fixed;left:0;right:0;top:64px;height:0;pointer-events:none;z-index:9}
+#xg canvas{position:absolute;left:0;top:-14px;width:100%;height:48px}
+#xg .xb{position:absolute;width:7px;height:11px;margin:-5px 0 0 -3.5px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:radial-gradient(circle at 40% 32%,#fff 0 10%,var(--b) 48%,color-mix(in srgb,var(--b) 70%,#000) 100%);box-shadow:0 0 9px 3px color-mix(in srgb,var(--b) 70%,transparent);transform:rotate(var(--a));animation:xgtw 1.9s ease-in-out infinite}
+#xg .xb::before{content:"";position:absolute;left:1px;top:-3px;width:5px;height:4px;border-radius:1px;background:#1e2a1e}
+@keyframes xgtw{0%,100%{opacity:1}50%{opacity:.45;box-shadow:0 0 2px 0 transparent}}
+#xg .xr{position:absolute;top:10px;width:6px;margin-left:-3px;transform-origin:top center;animation:xgsw 5s ease-in-out infinite}
+#xg .xr::before{content:"";position:absolute;left:1.5px;top:0;width:3px;height:var(--h);background:linear-gradient(90deg,#6e0812,#e02434 50%,#86101b);border-radius:2px}
+#xg .xr i{position:absolute;left:calc(3px - var(--r));top:calc(var(--h) + 6px);width:calc(2 * var(--r));height:calc(2 * var(--r));border-radius:50%;background:radial-gradient(circle at 31% 27%,rgba(255,255,255,.95) 0 4%,rgba(255,255,255,.45) 8%,transparent 15%),radial-gradient(circle at 45% 42%,var(--c1) 0%,var(--c2) 72%,var(--c3) 100%);box-shadow:inset -5px -7px 12px rgba(0,0,0,.35),inset 3px 4px 7px rgba(255,255,255,.25),0 7px 12px rgba(0,0,0,.3)}
+#xg .xr i::before{content:"";position:absolute;left:50%;top:-7px;width:11px;height:8px;margin-left:-5.5px;border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#7a5c1c,#f7e7aa 45%,#b48a2e 70%,#6e521a)}
+@keyframes xgsw{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+#xsnow{position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:8;overflow:hidden}
+#xsnow i{position:absolute;top:-24px;font-style:normal;line-height:1;color:#a9c7e8;text-shadow:0 0 4px rgba(255,255,255,.9);opacity:.8;animation:xsn linear infinite}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #xsnow i{color:#fff}}
+:root[data-theme="dark"] #xsnow i{color:#fff}
+@keyframes xsn{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),calc(100vh + 40px)) rotate(240deg)}}
+@media (prefers-reduced-motion:reduce){#xsnow{display:none}#xg .xb,#xg .xr{animation:none}}
+</style>
+<script>
+(function(){
+var d=new Date(),m=d.getMonth(),dy=d.getDate();if(!(m===11||(m===0&&dy<=6)))return;
+var nav=document.querySelector('nav');if(!nav)return;
+var g=document.createElement('div');g.id='xg';g.setAttribute('aria-hidden','true');document.body.appendChild(g);
+var sn=document.createElement('div');sn.id='xsnow';sn.setAttribute('aria-hidden','true');document.body.appendChild(sn);
+function snowTop(){var b=nav.getBoundingClientRect().bottom;g.style.top=b+'px';sn.style.top=(b+20)+'px'}
+function draw(){
+ var W=document.documentElement.clientWidth,rnd=Math.random,dpr=Math.min(2,window.devicePixelRatio||1),big=W>700,y0=14,T=big?.9:.7;
+ var cv=document.createElement('canvas');cv.width=W*dpr;cv.height=48*dpr;var c=cv.getContext('2d');c.scale(dpr,dpr);c.lineCap='round';
+ c.strokeStyle='#3a2615';c.lineWidth=2.5;c.beginPath();c.moveTo(0,y0);c.lineTo(W,y0);c.stroke();
+ [[0,8,22,12,18,1.5],[1,6,18,22,28,1.3],[2,4,13,32,42,1.1]].forEach(function(L){for(var x=-6;x<W+6;x+=3){for(var j=0;j<L[1];j++){var a=rnd()*6.283,len=L[2]*(.55+rnd()*.6)*T;if(Math.sin(a)<0)len*=.45;var x0=x+(rnd()*8-4),y1=y0+(rnd()*6-3),ex=x0+Math.cos(a)*len,ey=y1+Math.sin(a)*len;
+  c.strokeStyle='hsl('+(128+rnd()*16|0)+','+(38+rnd()*22|0)+'%,'+(L[3]+rnd()*(L[4]-L[3])|0)+'%)';c.lineWidth=L[5];c.beginPath();c.moveTo(x0,y1);c.quadraticCurveTo((x0+ex)/2+(rnd()*4-2),(y1+ey)/2+(rnd()*4-2),ex,ey);c.stroke()}}});
+ for(var x=90;x<W;x+=big?200:140){for(var k=0;k<3;k++){var bx=x+rnd()*12-6,by=y0+rnd()*10-4,gr=c.createRadialGradient(bx-1,by-1,.5,bx,by,3.4);gr.addColorStop(0,'#ff8a8a');gr.addColorStop(.5,'#d0121f');gr.addColorStop(1,'#6d0610');c.fillStyle=gr;c.beginPath();c.arc(bx,by,3.4,0,6.283);c.fill()}}
+ var cols=['#ff3b3b','#2f7dff','#ff5ec8','#ffd23f','#35d46a','#a66bff','#ff8a1f'],h='',n=0;
+ for(x=14;x<W;x+=big?32:28){h+='<span class="xb" style="left:'+x.toFixed(0)+'px;top:'+(y0-14+rnd()*14-4).toFixed(0)+'px;--b:'+cols[n%7]+';--a:'+((rnd()*120-60)|0)+'deg;animation-delay:'+(-rnd()*1.9).toFixed(2)+'s"></span>';n++}
+ /* esferas solo en los márgenes, donde no hay contenido */
+ var K=[['#ff5a68','#b0101f','#3a0308'],['#fbe3a0','#b8861f','#4a3306'],['#7fb6ff','#1b4fb8','#071a40'],['#ffffff','#a8a8a8','#3a3a3a']],side=(W-1180)/2-20,pos=[];
+ if(side>=70){var s1=[side*.3,side*.75];s1.forEach(function(p){pos.push(p);pos.push(W-p)})}else if(W>=700){pos=[34,W-34]}
+ pos.forEach(function(p,i){var r=big&&side>=70?13+Math.round(rnd()*7):9,l=Math.round(6+rnd()*(side>=70?34:8)),k=K[i%4];h+='<span class="xr" style="left:'+p.toFixed(0)+'px;--h:'+l+'px;--r:'+r+'px;--c1:'+k[0]+';--c2:'+k[1]+';--c3:'+k[2]+';animation-delay:'+(-rnd()*5).toFixed(2)+'s"><i></i></span>'});
+ g.innerHTML='';g.appendChild(cv);g.insertAdjacentHTML('beforeend',h);snowTop()}
+function snow(){var W=document.documentElement.clientWidth,N=W>700?30:14,f='❄❅❆',h='';for(var i=0;i<N;i++){var s=(10+Math.random()*12).toFixed(0);h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+s+'px;--dx:'+(Math.random()*80-40).toFixed(0)+'px;animation-duration:'+(10+Math.random()*12).toFixed(1)+'s;animation-delay:'+(-Math.random()*22).toFixed(1)+'s">'+f[i%3]+'</i>'}sn.innerHTML=h}
+draw();snow();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){draw();snow()},200)});addEventListener('scroll',snowTop,{passive:true});
+})();
+</script>
+
 </body>
 </html>

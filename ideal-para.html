@@ -134,6 +134,17 @@ nav span a[aria-current]{color:var(--ink)}
 .legal a{text-decoration:underline}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://icita.mx/#org", "name": "iCita", "url": "https://icita.mx/", "logo": "https://icita.mx/logo.svg", "email": "soporte@icita.mx", "areaServed": "MX", "contactPoint": {"@type": "ContactPoint", "telephone": "+52-55-1505-1231", "contactType": "customer service", "areaServed": "MX", "availableLanguage": "es"}}]}</script>
+<style>
+@media (min-width:821px){
+nav div{position:relative;max-width:1280px;height:64px;justify-content:center;font-size:16px}
+nav .logo{position:absolute;left:28px;top:50%;transform:translateY(-50%)}
+nav .logo img{height:34px;width:auto}
+nav span{display:flex;align-items:center;gap:38px}
+nav span a{margin-left:0!important}
+nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);padding:10px 22px;font-size:15px}
+}
+@media (min-width:821px) and (max-width:1100px){nav span{gap:22px}nav div{font-size:15px}}
+</style>
 </head>
 <body>
 <nav><div><a class="logo" href="/" aria-label="iCita, inicio"><img src="/logo.svg" alt="iCita" width="82" height="30"></a><span><a href="/">Home</a><a href="/producto">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/por-que-icita">Por qué iCita</a><a href="/precios">Precios</a><a href="/preguntas">Preguntas</a><a class="btn" href="/precios">Contratar</a></span></div></nav>

@@ -237,7 +237,17 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 @keyframes pzpop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
 .pz-solo{margin:0 0 16px;font-size:13.5px;line-height:1.4;color:#0d7a45;background:#e3f6ea;border-radius:12px;padding:9px 11px}
 .pz-solo b{color:#0d7a45}
-#plans.pz-tri .pz-save{display:inline-block}
+.pz-box{margin:-4px 0 14px;border-radius:14px;padding:12px 13px;background:#fff8d6;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.4}
+.pz-box s{color:var(--mute);font-size:13px}
+.pz-sv{align-self:flex-start;background:#ffd23f;color:#111;font-weight:700;font-size:12.5px;border-radius:980px;padding:4px 10px;animation:pzpop .4s ease}
+.pz-eq{color:#5a4300}
+.pz-hoy{font-size:15px;color:#111}.pz-hoy b{font-size:19px}
+#plans.pz-mes .pz-box{background:#eef4f1}#plans.pz-mes .pz-eq{color:#2c5a46}
+#plans .plan a.btn{font-size:16px;line-height:1.2;padding:11px 12px}
+.pz-bs{display:block;font-size:12.5px;font-weight:500;opacity:.8;margin-top:3px}
+#plans.pz-mes li.pz-ini,#plans.pz-tri li.tri{display:none}
+#plans.pz-tri li.cf>b{text-decoration:line-through;color:var(--mute);font-weight:500}
+#plans.pz-tri li.cf>b::after{content:" Gratis";text-decoration:none;display:inline-block;margin-left:6px;color:#0d7a45;font-weight:700}
 #plans.pz-tri li.tri{background:#fff8d6;border-radius:8px;padding:7px 8px!important;border-top-color:transparent!important}
 #plans.pz-tri .plan a.btn.o,#plans.pz-mes .plan a.btn:not(.o){display:none}
 #plans.pz-mes li.tri{display:none}
@@ -395,9 +405,19 @@ function deco(){var cards=plans.querySelectorAll('.plan');if(!cards.length)retur
  mode=document.querySelector('#precios .seg button[aria-pressed=true]').dataset.f==='2'?2:1;tg.style.display=mode===1?'':'none';
  plans.classList.toggle('pz-tri',mode===1&&tri);plans.classList.toggle('pz-mes',mode===1&&!tri);
  var tk=Math.max(50,+$('pfTk').value||450);
- cards.forEach(function(c,k){var p=P[k];if(!p)return;
-  if(!c.querySelector('.pz-save')){var iva=c.querySelector('.iva');iva.insertAdjacentHTML('afterend','<span class="pz-save">Instalación gratis · Te ahorras '+fm(p.s)+'</span><div class="pz-solo"></div>');
-   c.querySelectorAll('li').forEach(function(li){if(/Pago inicial/.test(li.textContent))li.classList.add('pz-ini')})}
+ cards.forEach(function(c,k){var p=P[k];if(!p)return;var pr=c.querySelector('.pr'),iva=c.querySelector('.iva');
+  if(!c.querySelector('.pz-solo')){pr.dataset.o=pr.innerHTML;iva.dataset.o=iva.innerHTML;
+   iva.insertAdjacentHTML('afterend','<div class="pz-box"></div><div class="pz-solo"></div>');
+   c.querySelectorAll('li').forEach(function(li){if(/Pago inicial/.test(li.textContent))li.classList.add('pz-ini')});
+   c.querySelectorAll('a.btn').forEach(function(a){a.dataset.o=a.textContent})}
+  var box=c.querySelector('.pz-box'),b3=c.querySelector('a.btn:not(.o)'),bm=c.querySelector('a.btn.o');
+  if(mode===2){pr.innerHTML=pr.dataset.o;iva.innerHTML=iva.dataset.o;box.style.display='none';c.querySelectorAll('a.btn').forEach(function(a){a.textContent=a.dataset.o})}
+  else if(tri){pr.innerHTML=fm(p.m*3)+' <small>pago único</small>';iva.innerHTML='IVA incluido · <b>3 meses de servicio</b>';box.style.display='';
+   box.innerHTML='<s>Normalmente '+fm(p.m*3+p.s)+'</s><span class="pz-sv">Instalación gratis · Te ahorras '+fm(p.s)+'</span><span class="pz-eq">Equivale a '+fm(p.m)+' al mes. Después de los 3 meses, '+fm(p.m)+' cada mes.</span>';
+   if(b3)b3.innerHTML='Contratar 3 meses<small class="pz-bs">'+fm(p.m*3)+' en un solo pago</small>'}
+  else{pr.innerHTML=pr.dataset.o;iva.innerHTML=iva.dataset.o;box.style.display='';
+   box.innerHTML='<span class="pz-hoy">Hoy pagas <b>'+fm(p.m+p.s)+'</b></span><span class="pz-eq">Tu primer mes ('+fm(p.m)+') + la instalación ('+fm(p.s)+'). Después, '+fm(p.m)+' cada mes.</span>';
+   if(bm)bm.innerHTML='Contratar mes a mes<small class="pz-bs">'+fm(p.m+p.s)+' hoy</small>'}
   var n=Math.ceil(p.m/tk);c.querySelector('.pz-solo').innerHTML='Se paga solo con <b>'+n+(n===1?' cita':' citas')+'</b> al mes que no se pierdan.';
   c.classList.toggle('pz-hit',k===pick)})}
 new MutationObserver(function(){if(!plans.querySelector('.pz-solo'))deco()}).observe(plans,{childList:true});

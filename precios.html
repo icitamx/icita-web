@@ -192,6 +192,83 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 <section id="precios">
   <div class="wrap">
     <div class="pz-head"><div><h1 class="pt">Elige tu plan.</h1><p class="sub">Precios en pesos mexicanos, IVA incluido.</p></div><aside class="pz-r"><i>🤝</i><div><b>Sin pruebas gratis</b><span>Para que no pierdas tu tiempo configurando. iCita te ayuda y te enseña a usarlo.</span></div></aside></div>
+<style>
+.wrap{max-width:1180px}.fcols,.copy{max-width:1180px}
+.pz-gold{background:#ffd23f!important;color:#111!important;font-weight:600}
+.pz-wa2{background:#25d366!important;color:#06361c!important;font-weight:600}
+/* buscador de plan */
+.pf{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border-radius:32px;overflow:hidden;margin:6px 0 40px;box-shadow:0 20px 60px rgba(0,0,0,.08);border:1px solid var(--line)}
+.pf-q{background:var(--card);padding:30px 32px}
+.pf-q h2{font-size:clamp(26px,3vw,34px);margin:0 0 4px;letter-spacing:-.035em;max-width:none}
+.pf-q>p{margin:0 0 18px;color:var(--mute);font-size:16px}
+.pf-l{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:16px 0 8px}
+.pf-ch{display:flex;flex-wrap:wrap;gap:8px}
+.pf-ch button{font:inherit;font-size:14.5px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 14px;cursor:pointer}
+.pf-ch button[aria-pressed=true]{background:#0f3b2c;border-color:#0f3b2c;color:#fff}
+.pf-tk{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg);max-width:200px}
+.pf-tk span{font-weight:700;color:var(--mute)}
+.pf-tk input{border:0;outline:0;background:none;font:700 18px var(--font);color:var(--ink);width:100%}
+.pf-r{background:#0f3b2c;color:#fff;padding:30px 32px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.pf-r::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,63,.25),transparent 70%)}
+.pf-r small{color:#bfe3d0;font-size:14.5px}
+.pf-pl{font-size:clamp(34px,4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin:4px 0 6px;color:#ffd23f}
+.pf-why{font-size:15px;color:#e6f4ec;margin:0 0 18px;min-height:44px}
+.pf-sum{display:grid;gap:6px;margin-bottom:18px;position:relative}
+.pf-sum div{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.pf-sum div.t{border:0;font-weight:700;font-size:18px}
+.pf-sum div.t b{color:#ffd23f;font-size:22px}
+.pf-pay{font-size:14px;color:#cde8da;margin-bottom:18px;position:relative}
+.pf-pay b{color:#fff}
+.pf-r .btn{margin-top:auto;position:relative}
+/* barra encima de las tarjetas */
+.pz-bar2{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.pz-bar2 .seg{margin:0!important}
+.pz-tg{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.pz-tg button{position:relative;width:58px;height:32px;border-radius:980px;border:0;background:#cfd6d3;cursor:pointer;transition:.25s;flex:none}
+.pz-tg button::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.25s}
+.pz-tg button[aria-checked=true]{background:#0f3b2c}
+.pz-tg button[aria-checked=true]::after{left:30px}
+.pz-tg span.o{color:var(--mute)}.pz-tg span.a{color:var(--ink)}
+.pz-tg em{font-style:normal;background:#ffd23f;color:#111;border-radius:980px;padding:3px 10px;font-size:12.5px;font-weight:700}
+/* decoración de tarjetas */
+.plan{transition:transform .3s,box-shadow .3s}
+.plan.pz-hit{transform:translateY(-8px);box-shadow:0 0 0 3px #ffd23f,0 24px 60px rgba(15,59,44,.25)!important}
+.pz-save{display:none;margin:-6px 0 14px;align-self:flex-start;background:#ffd23f;color:#111;font-size:12.5px;font-weight:700;border-radius:980px;padding:5px 12px;animation:pzpop .4s ease}
+@keyframes pzpop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.pz-solo{margin:0 0 16px;font-size:13.5px;line-height:1.4;color:#0d7a45;background:#e3f6ea;border-radius:12px;padding:9px 11px}
+.pz-solo b{color:#0d7a45}
+#plans.pz-tri .pz-save{display:inline-block}
+#plans.pz-tri li.tri{background:#fff8d6;border-radius:8px;padding:7px 8px!important;border-top-color:transparent!important}
+#plans.pz-tri .plan a.btn.o,#plans.pz-mes .plan a.btn:not(.o){display:none}
+#plans.pz-mes li.tri{display:none}
+#plans.pz-tri li.pz-ini{display:none}
+#plans.pz-tri .plan .btn{margin-top:0!important}
+@media (max-width:900px){.pf{grid-template-columns:1fr}}
+@media (max-width:640px){.pf-q,.pf-r{padding:24px}}
+</style>
+<div class="pf" id="pf">
+ <div class="pf-q">
+  <h2>¿Qué plan te queda?</h2>
+  <p>Contesta y te decimos cuál, sin hacer cuentas.</p>
+  <div class="pf-l">Citas al mes</div>
+  <div class="pf-ch" data-q="c"><button type="button" data-v="100">Hasta 120</button><button type="button" data-v="200" aria-pressed="true">121 a 250</button><button type="button" data-v="350">251 a 400</button><button type="button" data-v="550">401 a 600</button><button type="button" data-v="700">Más de 600</button></div>
+  <div class="pf-l">Personas que atienden al mismo tiempo</div>
+  <div class="pf-ch" data-q="a"><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="7">6 a 10</button><button type="button" data-v="11">Más de 10</button></div>
+  <div class="pf-l">¿Quieres el tercer recordatorio, 12 horas antes?</div>
+  <div class="pf-ch" data-q="t"><button type="button" data-v="0" aria-pressed="true">No</button><button type="button" data-v="1">Sí</button></div>
+  <div class="pf-l">¿Cuánto cobras en promedio por cita?</div>
+  <div class="pf-tk"><span>$</span><input id="pfTk" type="number" inputmode="numeric" min="50" step="10" value="450" aria-label="Precio promedio por cita en pesos"></div>
+ </div>
+ <div class="pf-r" aria-live="polite">
+  <small>Te queda</small>
+  <div class="pf-pl" id="pfPl">iCita Core</div>
+  <p class="pf-why" id="pfWhy"></p>
+  <div class="pf-sum" id="pfSum"></div>
+  <p class="pf-pay" id="pfPay"></p>
+  <a class="btn pz-gold" id="pfGo" href="#plans">Ver este plan</a>
+ </div>
+</div>
+
     <div class="seg" role="group" aria-label="Número de WhatsApp">
       <button data-f="1" aria-pressed="true">Número de iCita</button>
       <button data-f="2" aria-pressed="false">Tu propio número</button>
@@ -215,19 +292,138 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
       </div>
     </div>
     <p class="fine">Cita excedente: $3.50 por cita (IVA incluido), con tope por plan. El Onboarding y Configuración Integral es un pago único no reembolsable. Si contratas pagando 3 meses por adelantado, el Onboarding no se cobra. Al pagar, te contactamos para iniciar la configuración. Consulta los <a href="/terminos-y-condiciones" style="text-decoration:underline">Términos y condiciones</a>.</p>
+<style>
+.pz-inc{margin-top:64px;background:#0f3b2c;color:#fff;border-radius:32px;padding:38px}
+.pz-inc h2{color:#fff;margin:0 0 6px;font-size:clamp(28px,3.4vw,40px);max-width:none}
+.pz-inc>p{color:#cde8da;margin:0 0 26px;font-size:17px}
+.pz-ig{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pz-ig div{background:rgba(255,255,255,.07);border-radius:18px;padding:18px}
+.pz-ig em{font-style:normal;font-size:26px;display:block;margin-bottom:10px}
+.pz-ig b{display:block;font-size:16.5px;margin-bottom:3px}
+.pz-ig span{font-size:14px;color:#cde8da;line-height:1.4}
+.pz-tab{margin-top:28px;max-width:none;background:var(--card)!important;border:1.5px solid var(--line)}
+.pz-tab summary{font-size:19px}
+.pz-tw{overflow-x:auto;margin-top:16px}
+.pz-tt{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.pz-tt th,.pz-tt td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:center}
+.pz-tt th:first-child,.pz-tt td:first-child{text-align:left;color:var(--mute)}
+.pz-tt thead th{font-size:16px;color:var(--ink)}
+.pz-tt thead th.pop{background:#0f3b2c;color:#fff;border-radius:12px 12px 0 0}
+.pz-tt td.pop{background:color-mix(in srgb,#0f3b2c 6%,transparent);font-weight:600}
+.pz-faq{margin-top:56px}
+.pz-faq h2{margin-bottom:8px}
+.pz-fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-top:24px}
+.pz-fg details{max-width:none;margin:0;background:var(--alt)}
+.pz-end{background:#0f3b2c!important;color:#fff;text-align:center}
+.pz-end h2{color:#fff;margin:0 auto 16px;max-width:16ch;font-size:clamp(36px,6vw,64px)}
+.pz-end .sub{color:#cde8da;margin:0 auto 34px}
+.pz-end .contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.pz-end .contact a.btn.o{color:#fff!important;border-color:rgba(255,255,255,.5)}
+.pz-end small{color:#9fc7b3!important}
+@media (max-width:900px){.pz-ig{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pz-ig,.pz-fg{grid-template-columns:1fr}.pz-inc{padding:26px}}
+</style>
+<div class="pz-inc">
+ <h2>Incluido en todos los planes.</h2>
+ <p>Elijas el que elijas, te llevas todo esto.</p>
+ <div class="pz-ig">
+  <div><em>📅</em><b>Agenda en línea</b><span>Tus clientes reservan solos, 24/7, sin app.</span></div>
+  <div><em>💳</em><b>Cobros con tarjeta</b><span>Pagan al reservar, con Stripe.</span></div>
+  <div><em>💬</em><b>Recordatorios por WhatsApp</b><span>24 horas y 2 horas y media antes, con botones.</span></div>
+  <div><em>📊</em><b>Panel financiero</b><span>Tarjeta, efectivo y citas perdidas.</span></div>
+  <div><em>🛠️</em><b>Instalación</b><span>Lo configuramos por ti en ~7 días hábiles.</span></div>
+  <div><em>🎓</em><b>Capacitación en vivo</b><span>45 minutos para ti y tu equipo.</span></div>
+  <div><em>🧾</em><b>Factura CFDI 4.0</b><span>En cada mensualidad, para que lo deduzcas.</span></div>
+  <div><em>🙋</em><b>Soporte de una persona</b><span>Por WhatsApp y correo, de lunes a viernes.</span></div>
+ </div>
+</div>
+<details class="pz-tab"><summary>Ver la comparación completa de planes</summary>
+ <div class="pz-tw"><table class="pz-tt">
+  <thead><tr><th></th><th>Start</th><th class="pop">Core</th><th>Advance</th><th>Elite</th></tr></thead>
+  <tbody>
+   <tr><td>Precio al mes (IVA incluido)</td><td>$499</td><td class="pop">$699</td><td>$999</td><td>$1,399</td></tr>
+   <tr><td>Citas incluidas al mes</td><td>120</td><td class="pop">250</td><td>400</td><td>600</td></tr>
+   <tr><td>Agendas incluidas</td><td>1</td><td class="pop">2</td><td>3</td><td>5</td></tr>
+   <tr><td>Máximo de agendas</td><td>2</td><td class="pop">4</td><td>6</td><td>10</td></tr>
+   <tr><td>Agenda extra al mes</td><td>$100</td><td class="pop">$100</td><td>$100</td><td>$150</td></tr>
+   <tr><td>Triple Recordatorio al mes</td><td>$114.84</td><td class="pop">$230.84</td><td>$346.84</td><td>$462.84</td></tr>
+   <tr><td>Onboarding y Configuración Integral</td><td>$499</td><td class="pop">$599</td><td>$799</td><td>$999</td></tr>
+   <tr><td>Pagando 3 meses por adelantado</td><td>$1,497</td><td class="pop">$2,097</td><td>$2,997</td><td>$4,197</td></tr>
+   <tr><td>Tope de citas excedentes ($3.50 c/u)</td><td>50</td><td class="pop">75</td><td>100</td><td>100</td></tr>
+  </tbody></table></div>
+</details>
+<div class="pz-faq">
+ <h2>Dudas sobre precios.</h2>
+ <p class="sub">Lo que más nos preguntan antes de pagar.</p>
+ <div class="pz-fg">
+  <details><summary>¿Qué pasa si paso el límite de citas?</summary><p>Cada cita excedente cuesta $3.50 (IVA incluido), con tope por plan: 50 en Start, 75 en Core y 100 en Advance y Elite. Al llegar al tope, las nuevas citas dejan de enviar mensajes automáticos hasta el mes siguiente o hasta que subas de plan.</p></details>
+  <details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí. Avisa por escrito a soporte@icita.mx con al menos 2 días naturales antes del siguiente cobro. El servicio sigue hasta el final del periodo pagado.</p></details>
+  <details><summary>¿Emiten factura?</summary><p>Sí. Al pagar tu mensualidad te enviamos tu factura (CFDI 4.0) con los datos fiscales que nos proporciones, para que lo deduzcas.</p></details>
+  <details><summary>¿El Onboarding se reembolsa?</summary><p>No. El Onboarding y Configuración Integral es un pago único no reembolsable. Si pagas 3 meses por adelantado, no se cobra.</p></details>
+  <details><summary>¿Puedo cambiar de plan después?</summary><p>Sí. Escríbenos por WhatsApp o a soporte@icita.mx y te ayudamos a subir de plan cuando lo necesites.</p></details>
+  <details><summary>¿Qué es "Tu propio número"?</summary><p>Que los mensajes salgan del WhatsApp Empresarial de tu negocio, con tu nombre y tu número. Está sujeto a disponibilidad y a la aprobación de Meta; mientras tanto operas con el número de iCita.</p></details>
+ </div>
+</div>
+
   </div>
-</section><section class="cta alt" id="contacto">
+</section><section class="pz-end" id="contacto">
   <div class="wrap">
-    <h2>¿Dudas antes de contratar?</h2>
-    <p class="sub">Escríbenos y te respondemos.</p>
+    <h2>Tu agenda trabajando sola, desde este mes.</h2>
+    <p class="sub">Elige tu plan y nosotros lo dejamos funcionando. ¿Dudas antes de contratar? Te respondemos.</p>
     <div class="contact">
-      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20iCita">WhatsApp</a>
+      <a class="btn pz-gold" href="#pf">Encontrar mi plan</a>
+      <a class="btn pz-wa2" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20iCita">Escríbenos por WhatsApp</a>
       <a class="btn o" href="tel:+525515051231">Llamar</a>
-      <a class="btn o" href="mailto:soporte@icita.mx">soporte@icita.mx</a>
     </div>
-    <small>Lunes a viernes, 9:00 a 18:00 h (hora del centro de México). Venustiano Carranza, CDMX, México.</small>
+    <small>Lunes a viernes, 9:00 a 18:00 h (hora del centro de México) · soporte@icita.mx · Venustiano Carranza, CDMX, México.</small>
   </div>
 </section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},plans=$('plans');if(!plans)return;
+var P=[{n:'Start',m:499,c:120,a:1,x:2,e:100,t:114.84,s:499},{n:'Core',m:699,c:250,a:2,x:4,e:100,t:230.84,s:599},{n:'Advance',m:999,c:400,a:3,x:6,e:100,t:346.84,s:799},{n:'Elite',m:1399,c:600,a:5,x:10,e:150,t:462.84,s:999}];
+function fm(n){return '$'+n.toLocaleString('es-MX',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+var tri=true,mode=1,pick=1;
+/* interruptor mes a mes / 3 meses */
+var bar=document.createElement('div');bar.className='pz-bar2';var seg=document.querySelector('#precios .seg');seg.parentNode.insertBefore(bar,seg);bar.appendChild(seg);
+bar.insertAdjacentHTML('beforeend','<div class="pz-tg" id="pzTg"><span id="pzA">Mes a mes</span><button type="button" role="switch" aria-checked="true" aria-label="Pagar 3 meses por adelantado"></button><span id="pzB">3 meses</span><em>Instalación gratis</em></div>');
+var tg=$('pzTg'),sw=tg.querySelector('button');
+function paintTg(){sw.setAttribute('aria-checked',tri);$('pzA').className=tri?'o':'a';$('pzB').className=tri?'a':'o'}
+sw.addEventListener('click',function(){tri=!tri;paintTg();deco()});
+/* decorar tarjetas */
+function deco(){var cards=plans.querySelectorAll('.plan');if(!cards.length)return;
+ mode=document.querySelector('#precios .seg button[aria-pressed=true]').dataset.f==='2'?2:1;tg.style.display=mode===1?'':'none';
+ plans.classList.toggle('pz-tri',mode===1&&tri);plans.classList.toggle('pz-mes',mode===1&&!tri);
+ var tk=Math.max(50,+$('pfTk').value||450);
+ cards.forEach(function(c,k){var p=P[k];if(!p)return;
+  if(!c.querySelector('.pz-save')){var iva=c.querySelector('.iva');iva.insertAdjacentHTML('afterend','<span class="pz-save">Instalación gratis · Te ahorras '+fm(p.s)+'</span><div class="pz-solo"></div>');
+   c.querySelectorAll('li').forEach(function(li){if(/Pago inicial/.test(li.textContent))li.classList.add('pz-ini')})}
+  var n=Math.ceil(p.m/tk);c.querySelector('.pz-solo').innerHTML='Se paga solo con <b>'+n+(n===1?' cita':' citas')+'</b> al mes que no se pierdan.';
+  c.classList.toggle('pz-hit',k===pick)})}
+new MutationObserver(function(){if(!plans.querySelector('.pz-solo'))deco()}).observe(plans,{childList:true});
+/* buscador */
+var sel={c:200,a:1,t:0};
+document.querySelectorAll('.pf-ch').forEach(function(g){var bs=g.querySelectorAll('button');bs.forEach(function(b){if(!b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});sel[g.dataset.q]=+b.dataset.v;find()})})});
+$('pfTk').addEventListener('input',function(){find()});
+function find(){var c=sel.c,a=sel.a,t=sel.t,go=$('pfGo');
+ if(c>600||a>10){pick=-1;$('pfPl').textContent='Plan a tu medida';$('pfWhy').textContent='Con más de 600 citas al mes o más de 10 agendas, te armamos un plan personalizado.';$('pfSum').innerHTML='';$('pfPay').textContent='';go.textContent='Pedir mi plan por WhatsApp';go.href='https://wa.me/525515051231?text='+encodeURIComponent('Hola, necesito un plan personalizado de iCita.');go.target='_blank';deco();return}
+ var i=P.findIndex(function(p){return p.c>=c});var j=i;while(j<3&&P[j].a<a)j++;
+ var p=P[j],ex=Math.max(0,a-p.a);if(a>p.x){j=3;p=P[3];ex=a-p.a}
+ pick=j;var tot=p.m+ex*p.e+(t?p.t:0);
+ $('pfPl').textContent='iCita '+p.n;
+ $('pfWhy').textContent='Incluye hasta '+p.c+' citas al mes y '+p.a+(p.a>1?' agendas':' agenda')+(ex?', y le sumas '+ex+(ex>1?' agendas extra':' agenda extra'):'')+'.';
+ var h='<div><span>Plan '+p.n+'</span><span>'+fm(p.m)+'</span></div>';
+ if(ex)h+='<div><span>'+ex+(ex>1?' agendas extra':' agenda extra')+'</span><span>'+fm(ex*p.e)+'</span></div>';
+ if(t)h+='<div><span>Triple Recordatorio</span><span>'+fm(p.t)+'</span></div>';
+ h+='<div class="t"><span>Tu mensualidad</span><b>'+fm(Math.round(tot*100)/100)+'</b></div>';$('pfSum').innerHTML=h;
+ var tk=Math.max(50,+$('pfTk').value||450),n=Math.ceil(tot/tk);
+ $('pfPay').innerHTML='IVA incluido. Instalación de '+fm(p.s)+', o <b>gratis pagando 3 meses</b>. Con '+n+(n===1?' cita':' citas')+' al mes que no se pierdan, se paga solo.';
+ go.textContent='Ver iCita '+p.n;go.href='#plans';go.removeAttribute('target');deco()}
+$('pfGo').addEventListener('click',function(e){if(pick<0)return;e.preventDefault();var c=plans.querySelectorAll('.plan')[pick];if(c)c.scrollIntoView({behavior:'smooth',block:'center'})});
+paintTg();find();
+})();
+</script>
+
 <footer><div class="fcols"><div><a class="logo" href="/" aria-label="iCita, inicio" style="margin-bottom:10px"><img src="/logo.svg" alt="iCita"></a><div>Una vez que entras, dejas de perder citas.</div></div>
 <div><h4>Producto</h4><a href="/producto">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/precios">Precios</a></div>
 <div><h4>Empresa</h4><a href="/por-que-icita">Por qué iCita</a><a href="/ideal-para">Ideal para</a><a href="/preguntas">Preguntas frecuentes</a><a href="/contacto">Contacto</a></div>

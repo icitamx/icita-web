@@ -16,8 +16,11 @@
 <meta property="og:title" content="Video: cómo funciona la agenda de citas en línea de iCita">
 <meta property="og:description" content="Mira en un minuto cómo tus clientes agendan su cita en línea, pagan con tarjeta y reciben recordatorios por WhatsApp con iCita.">
 <meta property="og:url" content="https://icita.mx/video">
-<meta property="og:image" content="https://icita.mx/og.png">
+<meta property="og:image" content="https://icita.mx/og/video.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://icita.mx/og/video.jpg">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
@@ -149,21 +152,76 @@ nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);p
 </head>
 <body>
 <nav><div><a class="logo" href="/" aria-label="iCita, inicio"><img src="/logo.svg" alt="iCita" width="82" height="30"></a><span><a href="/">Home</a><a href="/producto">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/por-que-icita">Por qué iCita</a><a href="/precios">Precios</a><a href="/preguntas">Preguntas</a><a class="btn" href="/precios">Contratar</a></span></div></nav>
-<section id="video">
-  <div class="wrap">
-    <h1 class="pt">Así funciona iCita.</h1>
-    <p class="sub">La agenda de citas en línea que hace que tus clientes reserven solos, paguen al agendar y no falten.</p>
-    <div class="vid">
-      <video id="demo" controls playsinline preload="metadata" poster="/video-poster.jpg"><source src="/demo.mp4" type="video/mp4"></video>
-      <div class="ph" id="vph"><i></i><span>Aquí va tu video de demostración</span></div>
-    </div>
-    <div class="grid" style="margin-top:28px">
-      <div class="tile"><div class="num">1</div><h3>Tu cliente agenda</h3><p>Elige servicio, día y hora desde tu enlace de reserva, sin descargar ninguna app.</p></div>
-      <div class="tile"><div class="num">2</div><h3>Paga con tarjeta</h3><p>El cobro se hace al agendar, así se compromete y tú aseguras tu ingreso.</p></div>
-      <div class="tile"><div class="num">3</div><h3>Recibe recordatorios</h3><p>Le llegan confirmaciones y recordatorios por WhatsApp, y tú ves todo en tu panel.</p></div>
-    </div>
+<style>
+.wrap{max-width:1180px}
+.vd-ey{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#b0101f;margin-bottom:10px}
+.vd-hero{padding-top:84px!important;text-align:center}
+.vd-hero h1{font-size:clamp(42px,6.4vw,80px);line-height:1.02;letter-spacing:-.05em;margin:0 auto 16px;max-width:14ch}
+.vd-hero .sub{margin:0 auto 34px}
+.vd-hero .vid{max-width:980px;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.18)}
+.vd-act{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.vd-gold{background:#ffd23f!important;color:#111!important;font-weight:600}
+.vd-wa{background:#25d366!important;color:#06361c!important;font-weight:600}
+.vd-sh{background:var(--card)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;font-weight:600}
+.vd-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:v}
+.vd-s{background:var(--card);border-radius:22px;padding:22px}
+.vd-s:before{counter-increment:v;content:counter(v);width:32px;height:32px;border-radius:50%;background:#0f3b2c;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:12px}
+.vd-s em{font-style:normal;font-size:12px;font-weight:700;color:#0d7a45;text-transform:uppercase;letter-spacing:.04em}
+.vd-s b{display:block;font-size:18px;margin:4px 0 6px}.vd-s span{color:var(--mute);font-size:15px;line-height:1.45}
+.vd-more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vd-m{border-radius:22px;padding:22px;color:#111;display:block;transition:.2s}.vd-m:hover{transform:translateY(-3px)}
+.vd-m em{font-style:normal;font-size:28px}.vd-m b{display:block;font-size:19px;margin:10px 0 4px}.vd-m span{font-size:15px;opacity:.75}
+.vd-end{background:#0f3b2c!important;color:#fff;text-align:center}
+.vd-end h2{color:#fff;margin:0 auto 16px;max-width:16ch;font-size:clamp(36px,6vw,64px)}
+.vd-end .sub{color:#cde8da;margin:0 auto 34px}
+@media (max-width:1000px){.vd-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.vd-more{grid-template-columns:1fr}}
+@media (max-width:520px){.vd-steps{grid-template-columns:1fr}.vd-hero .vid{border-radius:18px}}
+</style>
+<section class="vd-hero" id="video">
+ <div class="wrap">
+  <span class="vd-ey">Video</span>
+  <h1 class="pt">Míralo funcionando.</h1>
+  <p class="sub">Un recorrido corto por iCita, de la reserva al cobro.</p>
+  <div class="vid">
+   <video id="demo" controls playsinline preload="metadata" poster="/video-poster.jpg"><source src="/demo.mp4" type="video/mp4"></video>
+   <div class="ph" id="vph"><i></i><span>Video de demostración de iCita</span></div>
   </div>
-</section><section class="cta"><div class="wrap"><h2>Empieza hoy.</h2><p class="sub">Elige tu plan y te contactamos para arrancar.</p><div class="contact"><a class="btn" href="/precios">Ver precios</a><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20iCita">Hablar por WhatsApp</a></div></div></section>
+  <div class="vd-act"><a class="btn vd-gold" href="/precios">Ver planes</a><a class="btn vd-sh" target="_blank" rel="noopener" href="https://wa.me/?text=Mira%20c%C3%B3mo%20funciona%20iCita%3A%20https%3A%2F%2Ficita.mx%2Fvideo">Compartir por WhatsApp</a></div>
+ </div>
+</section>
+<section class="alt">
+ <div class="wrap">
+  <h2>Lo que pasa en cada cita.</h2>
+  <p class="sub">Esto es lo que vas a ver en el video.</p>
+  <div class="vd-steps">
+   <div class="vd-s"><em>Reserva</em><b>Tu cliente agenda</b><span>Elige servicio, día y hora desde tu enlace, sin descargar ninguna app.</span></div>
+   <div class="vd-s"><em>Pago</em><b>Paga con tarjeta</b><span>El cobro se hace al agendar y su horario queda apartado.</span></div>
+   <div class="vd-s"><em>Correo</em><b>Recibe su confirmación</b><span>Con el día y la hora de su cita, al momento.</span></div>
+   <div class="vd-s"><em>WhatsApp</em><b>Confirma con un toque</b><span>Recordatorios con botones para confirmar, cancelar o reprogramar.</span></div>
+   <div class="vd-s"><em>Tu panel</em><b>Ves cuánto entró</b><span>Ingresos del día, la semana y el mes, en efectivo y con tarjeta.</span></div>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <h2>¿Quieres ver más?</h2>
+  <p class="sub">Sigue conociendo iCita a tu ritmo.</p>
+  <div class="vd-more">
+   <a class="vd-m" href="/producto" style="background:#e3ecff"><em>📱</em><b>Producto</b><span>Todas las funciones, paso a paso.</span></a>
+   <a class="vd-m" href="/como-funciona" style="background:#dff5e9"><em>🛠️</em><b>Cómo funciona</b><span>Lo que necesitas para empezar.</span></a>
+   <a class="vd-m" href="/ideal-para" style="background:#fff3cf"><em>🏪</em><b>Ideal para</b><span>Mira cómo se ve en tu giro.</span></a>
+  </div>
+ </div>
+</section>
+<section class="vd-end">
+ <div class="wrap">
+  <h2>¿Lo quieres en tu negocio?</h2>
+  <p class="sub">Elige tu plan y lo dejamos funcionando en unos 7 días hábiles.</p>
+  <div class="vd-act"><a class="btn vd-gold" href="/precios">Ver planes</a><a class="btn vd-wa" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20vi%20el%20video%20y%20quiero%20informaci%C3%B3n%20de%20iCita">Escríbenos por WhatsApp</a></div>
+ </div>
+</section>
+
 <footer class="ft"><style>
 footer.ft{background:var(--alt);padding:64px 22px 26px;font-size:14.5px;color:var(--mute);border-top:1px solid var(--line)}
 .ft-in{max-width:1180px;margin:auto}

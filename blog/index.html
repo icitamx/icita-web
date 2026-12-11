@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blog de iCita · Consejos para agendar y no perder citas</title>
+<meta name="description" content="Consejos prácticos para negocios que viven de sus citas: cómo reducir faltas, cobrar al agendar y escribir recordatorios por WhatsApp.">
+<link rel="canonical" href="https://icita.mx/blog/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iCita">
+<meta property="og:title" content="Blog de iCita · Consejos para agendar y no perder citas">
+<meta property="og:description" content="Consejos prácticos para negocios que viven de sus citas: cómo reducir faltas, cobrar al agendar y escribir recordatorios por WhatsApp.">
+<meta property="og:url" content="https://icita.mx/blog/">
+<meta property="og:image" content="https://icita.mx/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--alt:#f5f5f5;--ink:#111;--mute:#6b6b6b;--line:#d9d9d9;--card:#fff;--btn:#111;--btnink:#fff;--green:#1f9d55;--wa:#e7f6dc;--waink:#111;--font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--brand:"Google Sans","Google Sans Flex","Product Sans","Inter",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--alt:#141414;--ink:#fafafa;--mute:#a1a1a1;--line:#2e2e2e;--card:#1b1b1b;--btn:#fafafa;--btnink:#111;--green:#3ddc84;--wa:#1f4d3a;--waink:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--alt:#141414;--ink:#fafafa;--mute:#a1a1a1;--line:#2e2e2e;--card:#1b1b1b;--btn:#fafafa;--btnink:#111;--green:#3ddc84;--wa:#1f4d3a;--waink:#fff;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.47}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:var(--ink);text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav div{max-width:1180px;margin:auto;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:14px}
+.logo{font-family:var(--brand);font-size:24px;font-weight:600;letter-spacing:-.03em}
+nav span a{margin-left:30px;color:var(--mute)}
+nav span a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--btn);color:var(--btnink)!important;border-radius:980px;padding:13px 26px;font-size:17px;font-weight:500;border:0;cursor:pointer;font-family:inherit;text-align:center}
+.btn.o{background:none;color:var(--ink)!important;border:1px solid var(--line)}
+nav .btn{padding:7px 16px;font-size:13px;color:var(--btnink)}
+.hero{text-align:center;padding:96px 22px 40px;max-width:1024px;margin:auto}
+h1{font-size:clamp(40px,8vw,84px);line-height:1.04;letter-spacing:-.045em;font-weight:700;margin:0 auto 20px;max-width:15ch}
+.lead{font-size:clamp(19px,2.6vw,26px);line-height:1.3;color:var(--mute);max-width:32ch;margin:0 auto 32px;letter-spacing:-.015em}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.demo{margin:64px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px;text-align:left}
+.panel{background:var(--alt);border-radius:28px;padding:28px}
+.chat{background:var(--card);border-radius:22px;padding:18px}
+.who{font-size:13px;color:var(--mute);margin-bottom:10px}
+.bubble{background:var(--wa);color:var(--waink);border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:15px;line-height:1.4}
+.qr{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qr button{flex:1;min-width:96px;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;cursor:pointer}
+.qr button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.state{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.state small{color:var(--mute);font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--green);transition:background .3s}
+.state p{margin:6px 0 0;color:var(--mute);font-size:15px}
+section{padding:104px 22px}
+section.alt{background:var(--alt)}
+.wrap{max-width:1024px;margin:auto}
+h2{font-size:clamp(32px,5.5vw,56px);line-height:1.07;letter-spacing:-.04em;font-weight:700;margin:0 0 16px;max-width:18ch}
+.sub{font-size:clamp(18px,2.2vw,24px);color:var(--mute);max-width:38ch;line-height:1.3;margin:0 0 48px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{background:var(--card);border-radius:28px;padding:32px;min-height:200px;border:1px solid var(--line)}
+section.alt .tile{border-color:transparent}
+.tile h3{font-size:23px;letter-spacing:-.02em;margin:0 0 8px;line-height:1.15}
+.tile p{margin:0;color:var(--mute);font-size:17px}
+.num{display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btnink);align-items:center;justify-content:center;font-weight:600;margin-bottom:18px}
+.vid{position:relative;border-radius:28px;overflow:hidden;background:#111;aspect-ratio:16/9;max-width:880px;margin:auto}
+.vid video{width:100%;height:100%;display:block;object-fit:cover}
+.vid .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fafafa;font-size:17px;pointer-events:none}
+.vid .ph i{width:68px;height:68px;border-radius:50%;background:#fafafa;display:flex;align-items:center;justify-content:center}
+.vid .ph i::after{content:"";border-left:20px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:72px}
+.dash{background:var(--alt);border-radius:28px;padding:26px}
+.tabs{display:inline-flex;background:var(--card);border-radius:980px;padding:3px;margin-bottom:18px}
+.tabs button{font:inherit;font-size:13px;border:0;background:none;color:var(--ink);padding:6px 16px;border-radius:980px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.dh{font-size:13px;color:var(--mute);margin-bottom:4px}
+.amount{font-size:46px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpis div{background:var(--card);border-radius:16px;padding:12px 14px}
+.kpis small{display:block;font-size:12px;color:var(--mute)}
+.kpis b{font-size:20px;letter-spacing:-.02em}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills span{background:var(--card);border-radius:980px;padding:12px 22px;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.seg{display:inline-flex;background:var(--card);border-radius:980px;padding:4px;margin-bottom:36px;border:1px solid var(--line)}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:9px 22px;border-radius:980px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 24px;display:flex;flex-direction:column}
+.plan h3{margin:0 0 14px;font-size:21px;letter-spacing:-.02em}
+.plan .pr{font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.plan .pr small{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
+.plan .iva{font-size:12px;color:var(--mute);margin:4px 0 16px}
+.plan ul{list-style:none;padding:0;margin:0 0 20px;font-size:15px;color:var(--mute);flex:1}
+.plan li{padding:7px 0;border-top:1px solid var(--line)}
+.plan li b{color:var(--ink);font-weight:600}
+.plan .btn{width:100%;padding:12px}
+.fine{font-size:13px;color:var(--mute);max-width:760px;margin-top:24px}
+details{background:var(--card);border-radius:18px;padding:20px 24px;margin-bottom:12px;max-width:760px}
+summary{cursor:pointer;font-size:19px;font-weight:600;letter-spacing:-.01em}
+details p{color:var(--mute);margin:12px 0 0;font-size:17px}
+details a{text-decoration:underline}
+.cta{text-align:center}
+.cta h2,.cta .sub{margin-left:auto;margin-right:auto}
+.contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.cta small{color:var(--mute);font-size:15px}
+footer{background:var(--alt);padding:44px 22px 28px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.fcols{max-width:1024px;margin:0 auto 28px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px}
+footer h4{margin:0 0 10px;font-size:13px;color:var(--ink);font-weight:600}
+footer a{display:block;color:var(--mute);margin-bottom:8px}
+footer a:hover{color:var(--ink)}
+.copy{max-width:1024px;margin:auto;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:900px){.plans{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.demo,.split,.grid,.two,.fcols,.plans{grid-template-columns:1fr}nav span a:not(.btn){display:none}section{padding:72px 22px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.pt{font-size:clamp(38px,7vw,72px);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:0 0 16px;max-width:16ch}
+nav span a[aria-current]{color:var(--ink)}
+.cta .pt{margin-left:auto;margin-right:auto}
+.logo img{display:block;height:30px;width:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo img{filter:invert(1)}}
+:root[data-theme="dark"] .logo img{filter:invert(1)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.legal{max-width:760px;margin:auto;padding:72px 22px 96px}
+.legal h1{font-size:clamp(32px,6vw,52px);max-width:none;margin-bottom:8px}
+.legal h2{font-size:22px;letter-spacing:-.02em;max-width:none;margin:36px 0 10px}
+.legal h3{font-size:17px;margin:22px 0 6px}
+.legal p{color:var(--mute);font-size:16px;margin:0 0 14px}
+.legal strong{color:var(--ink);font-weight:600}
+.legal a{text-decoration:underline}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://icita.mx/#org", "name": "iCita", "url": "https://icita.mx/", "logo": "https://icita.mx/logo.svg", "email": "soporte@icita.mx", "areaServed": "MX", "contactPoint": {"@type": "ContactPoint", "telephone": "+52-55-1505-1231", "contactType": "customer service", "areaServed": "MX", "availableLanguage": "es"}}]}</script>
+<style>
+@media (min-width:821px){
+nav div{position:relative;max-width:1280px;height:64px;justify-content:center;font-size:16px}
+nav .logo{position:absolute;left:28px;top:50%;transform:translateY(-50%)}
+nav .logo img{height:34px;width:auto}
+nav span{display:flex;align-items:center;gap:38px}
+nav span a{margin-left:0!important}
+nav span a.btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);padding:10px 22px;font-size:15px}
+}
+@media (min-width:821px) and (max-width:1100px){nav span{gap:22px}nav div{font-size:15px}}
+</style>
+</head>
+<body>
+<nav><div><a class="logo" href="/" aria-label="iCita, inicio"><img src="/logo.svg" alt="iCita" width="82" height="30"></a><span><a href="/">Home</a><a href="/producto">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/por-que-icita">Por qué iCita</a><a href="/precios">Precios</a><a href="/preguntas">Preguntas</a><a class="btn" href="/precios">Contratar</a></span></div></nav>
+<style>.wrap{max-width:1180px}
+.bl-ey{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#b0101f;margin-bottom:10px}
+.bl-hero{padding-top:84px!important;padding-bottom:40px!important}
+.bl-hero h1{font-size:clamp(42px,6.4vw,80px);line-height:1.02;letter-spacing:-.05em;margin:0 0 18px;max-width:14ch}
+.bl-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bl-c{display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:28px;overflow:hidden;color:var(--ink);transition:.2s}
+.bl-c:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.08);border-color:transparent}
+.bl-art{height:170px;display:grid;place-items:center;font-size:64px}
+.bl-cb{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.bl-m{font-size:13px;font-weight:700;color:#0d7a45;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.bl-c h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;max-width:none}
+.bl-c p{color:var(--mute);font-size:15.5px;line-height:1.5;margin:0 0 16px}
+.bl-c .go{margin-top:auto;font-weight:600}
+/* artículo */
+.bl-post{padding-top:72px!important}
+.bl-in{max-width:760px;margin:auto}
+.bl-bc{font-size:14px;color:var(--mute);margin-bottom:18px}.bl-bc a{color:var(--mute);text-decoration:underline}
+.bl-post h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.04em;margin:0 0 16px;max-width:none}
+.bl-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.bl-meta span{background:var(--alt);border-radius:980px;padding:7px 13px;font-size:13.5px;font-weight:600}
+.bl-cover{height:220px;border-radius:28px;display:grid;place-items:center;font-size:84px;margin-bottom:36px}
+.bl-body{font-size:18px;line-height:1.7;color:#2a2a2a}
+.bl-body h2{font-size:27px;line-height:1.2;letter-spacing:-.025em;color:var(--ink);margin:40px 0 12px;max-width:none}
+.bl-body p{margin:0 0 18px}.bl-body b{color:var(--ink)}
+.bl-lead{font-size:21px;line-height:1.55;color:var(--ink)!important}
+.bl-tip{background:#fff7d6;border-left:4px solid #ffd23f;border-radius:14px;padding:16px 18px;margin:22px 0;font-size:16.5px}
+.bl-ul{padding:0;list-style:none;display:grid;gap:10px;margin:0 0 20px}
+.bl-ul li{position:relative;padding-left:32px}
+.bl-ul li:before{content:"✓";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#16a34a;color:#fff;font-size:12px;display:grid;place-items:center;font-weight:700}
+.bl-wa{background:#0f3b2c;border-radius:22px;padding:18px;margin:22px 0;max-width:460px}
+.bl-wa small{display:block;color:#9fd3b8;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.bl-wa p{background:#e7f6dc;color:#111;border-radius:16px 16px 16px 4px;padding:12px 14px;margin:0;font-size:16px;line-height:1.45}
+.bl-wab{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.bl-wab span{flex:1;text-align:center;background:#fff;color:#0d7a45;border-radius:12px;padding:8px;font-size:14px;font-weight:600}
+.bl-cta{margin:44px 0 0;background:#0f3b2c;color:#fff;border-radius:28px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.bl-cta b{display:block;font-size:22px;letter-spacing:-.02em}.bl-cta span{color:#cde8da}
+.bl-gold{background:#ffd23f!important;color:#111!important;font-weight:700}
+.bl-more{margin-top:56px}
+.bl-more h3{font-size:22px;margin:0 0 16px}
+.bl-more .bl-list{grid-template-columns:1fr 1fr}
+.bl-more .bl-art{height:110px;font-size:46px}
+@media (max-width:900px){.bl-list{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.bl-list,.bl-more .bl-list{grid-template-columns:1fr}.bl-body{font-size:17px}.bl-cover{height:160px;font-size:64px}}
+</style>
+<section class="bl-hero"><div class="wrap"><span class="bl-ey">Blog</span><h1 class="pt">Ideas para no perder citas.</h1><p class="sub">Consejos prácticos para que tu negocio confirme, cobre y llene su agenda.</p></div></section>
+<section class="alt"><div class="wrap"><div class="bl-list"><a class="bl-c" href="/blog/como-reducir-citas-perdidas"><div class="bl-art" style="background:#ffe1dc">📉</div><div class="bl-cb"><div class="bl-m">Faltas y cancelaciones · 5 min</div><h2>Cómo reducir las citas a las que tus clientes no llegan</h2><p>Cinco hábitos sencillos para que menos clientes falten a su cita: recordatorios, cobro al agendar, confirmación y una política clara de cancelación.</p><span class="go">Leer artículo →</span></div></a><a class="bl-c" href="/blog/cobrar-al-agendar-anticipo"><div class="bl-art" style="background:#fff3cf">💳</div><div class="bl-cb"><div class="bl-m">Cobros · 4 min</div><h2>Cobrar al agendar: cómo pedir el pago sin perder clientes</h2><p>Por qué cobrar cuando el cliente reserva protege tu tiempo, y cómo hacerlo de forma que tus clientes lo vean normal y no como desconfianza.</p><span class="go">Leer artículo →</span></div></a><a class="bl-c" href="/blog/recordatorio-de-cita-por-whatsapp-ejemplos"><div class="bl-art" style="background:#dcfce7">💬</div><div class="bl-cb"><div class="bl-m">WhatsApp · 4 min</div><h2>Qué escribir en un recordatorio de cita por WhatsApp (con ejemplos)</h2><p>Cómo escribir recordatorios de cita por WhatsApp que tus clientes lean y respondan: qué datos incluir, el tono correcto y ejemplos listos para usar.</p><span class="go">Leer artículo →</span></div></a></div></div></section>
+<footer class="ft"><style>
+footer.ft{background:var(--alt);padding:64px 22px 26px;font-size:14.5px;color:var(--mute);border-top:1px solid var(--line)}
+.ft-in{max-width:1180px;margin:auto}
+.ft-g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.25fr;gap:40px}
+.ft-b .logo{display:inline-block;margin-bottom:12px}.ft-b .logo img{height:34px;width:auto;display:block}
+.ft-b p{margin:0 0 6px;color:var(--ink);font-size:16px;font-weight:600;letter-spacing:-.01em;max-width:24ch}
+.ft-mx{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:18px}
+.ft-btns{display:flex;gap:8px;flex-wrap:wrap}
+footer.ft .ft-btns a{display:inline-flex;align-items:center;gap:7px;margin:0;border-radius:980px;padding:9px 15px;font-size:14px;font-weight:600}
+footer.ft .ft-wa{background:#25d366;color:#06361c}
+footer.ft .ft-ml{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+footer.ft h4{margin:0 0 14px;font-size:13px;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+footer.ft a{display:block;color:var(--mute);margin-bottom:10px;transition:color .15s}
+footer.ft a:hover{color:var(--ink)}
+.ft-ct>a,.ft-ct>span{display:flex!important;gap:10px;align-items:flex-start;margin-bottom:12px;line-height:1.35}
+.ft-ct i{font-style:normal;flex:none;width:18px;text-align:center}
+.ft-ct>a>span,.ft-ct>span>span{display:block!important}.ft-ct small{display:block;margin-top:2px;font-size:12.5px;opacity:.8}
+footer.ft .ft-more{color:var(--ink);font-weight:600;margin-top:4px}
+.ft-bot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px}
+
+footer.ft .ft-bot a{display:inline;margin:0}
+.ft-trust{display:flex;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.ft-g{grid-template-columns:1fr 1fr;gap:32px}.ft-b{grid-column:1/-1}}
+@media (max-width:520px){.ft-g{grid-template-columns:1fr 1fr;gap:28px 18px}.ft-ct{grid-column:1/-1}footer.ft{padding-bottom:96px}}
+</style><div class="ft-in">
+<div class="ft-g">
+ <div class="ft-b">
+  <a class="logo" href="/" aria-label="iCita, inicio"><img src="/logo.svg" alt="iCita"></a>
+  <p>Una vez que entras, dejas de perder citas.</p>
+  <div class="ft-mx">🇲🇽 Hecho en México</div>
+  <div class="ft-btns"><a class="ft-wa" target="_blank" rel="noopener" href="https://wa.me/525515051231?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20iCita">💬 WhatsApp</a><a class="ft-ml" href="mailto:soporte@icita.mx">✉️ Correo</a></div>
+ </div>
+ <div><h4>Producto</h4><a href="/producto">Producto</a><a href="/como-funciona">Cómo funciona</a><a href="/precios">Precios</a><a href="/ideal-para">Ideal para</a></div>
+ <div><h4>Acerca de iCita</h4><a href="/quienes-somos">Quiénes somos</a><a href="/por-que-icita">Por qué iCita</a><a href="/blog/">Blog</a><a href="/preguntas">Preguntas frecuentes</a></div>
+ <div class="ft-ct"><h4>Contacto</h4>
+  <a target="_blank" rel="noopener" href="https://wa.me/525515051231"><i>💬</i><span>WhatsApp<small>55 1505 1231</small></span></a>
+  <a href="mailto:soporte@icita.mx"><i>✉️</i><span>soporte@icita.mx<small>Respuesta en máximo 1 día hábil</small></span></a>
+  <span><i>🕘</i><span>Lunes a viernes, 9:00 a 18:00 h<small>Hora del centro de México</small></span></span>
+  <span><i>📍</i><span>Venustiano Carranza, CDMX</span></span>
+  <a class="ft-more" href="/contacto">Ir a contacto →</a>
+ </div>
+</div>
+<div class="ft-bot">
+ <div class="ft-trust"><span>© 2026 iCita</span><a href="/aviso-de-privacidad">Aviso de privacidad</a><a href="/terminos-y-condiciones">Términos y condiciones</a></div>
+ <div class="ft-trust"><span>🔒 Pagos seguros con Stripe</span><span>🧾 Factura CFDI 4.0</span></div>
+</div>
+</div></footer>
+<script>
+(function(){
+/* ====== ENLACES DE STRIPE: pega aquí tu Payment Link de cada plan ====== */
+var STRIPE={1:["https://buy.stripe.com/4gM3cv6bq7zDaHc6Sa63K00","https://buy.stripe.com/3cI00jfM007b5mSb8q63K01","https://buy.stripe.com/4gM4gz1Va3jnbLgfoG63K02","https://buy.stripe.com/5kQ8wPczO07b8z490i63K03"],2:["","","",""]};
+/* Orden: Start, Core, Advance, Elite. Si un enlace está vacío, el botón abre un correo. */
+var P=[{n:"Start",c:120,a:1,m:[499,848],s:[499,649]},{n:"Core",c:250,a:2,m:[699,1048],s:[599,799]},{n:"Advance",c:400,a:3,m:[999,1348],s:[799,999]},{n:"Elite",c:600,a:5,m:[1399,1748],s:[999,1249]}];
+var fm=function(n){return "$"+n.toLocaleString("es-MX")};
+function plans(f){var i=f-1,h="";
+P.forEach(function(p,k){
+var l=STRIPE[f][k]||("mailto:soporte@icita.mx?subject="+encodeURIComponent("Quiero contratar iCita "+p.n)),ext=STRIPE[f][k]?' target="_blank" rel="noopener"':"";
+h+='<div class="plan"><h3>iCita '+p.n+'</h3><div class="pr">'+fm(p.m[i])+' <small>/ mes</small></div><div class="iva">IVA incluido</div><ul><li><b>Hasta '+p.c+'</b> citas al mes</li><li><b>'+p.a+'</b> '+(p.a>1?"agendas incluidas":"agenda incluida")+'</li><li class="cf"><span class="cfl">Onboarding y Configuración <span class="nw">Integral<button type="button" class="info" aria-label="Qué incluye el Onboarding y Configuración Integral" aria-expanded="false">i</button></span></span><b>'+fm(p.s[i])+'</b><span class="tipb" role="tooltip" hidden><b>Pago único. Incluye:</b><ul><li>Configuración de agenda, servicios, precios y horarios.</li><li>Vinculación y pruebas de la pasarela de pagos para cobros con tarjeta.</li><li>Recordatorios personalizados de WhatsApp con tus indicaciones.</li><li>Carga de tus citas ya apartadas en el sistema, tu enlace en WhatsApp Business, redes sociales y Google Maps, y un mensaje de difusión para tus pacientes.</li><li>Sesión en vivo de 45 minutos el día de la entrega, para capacitarte a ti y a tu equipo.</li></ul></span></li><li>Pago inicial: <b>'+fm(p.m[i]+p.s[i])+'</b></li></ul><a class="btn" href="'+l+'"'+ext+'>Contratar</a></div>';});
+document.getElementById("plans").innerHTML=h;
+document.getElementById("ffine").textContent=f==1?"Los mensajes salen del WhatsApp Empresarial de iCita, con el nombre de tu negocio.":"Incluye $349 al mes extra por usar tu propio número de WhatsApp Empresarial. Sujeto a disponibilidad y aprobación de Meta; mientras tanto operas con el número de iCita sin ese cargo.";}
+var sg=document.querySelectorAll(".seg button");
+sg.forEach(function(b){b.addEventListener("click",function(){sg.forEach(function(x){x.setAttribute("aria-pressed",x===b)});plans(+b.dataset.f)})});
+if(document.getElementById("plans"))plans(1);
+var S={ok:["Cita confirmada","Mañana, 10:30 am. El espacio queda reservado y el cobro está listo.","#1f9d55"],
+re:["Reprogramando","Mariana eligió un nuevo horario. Tu agenda se actualiza sola.","#ff9f0a"],
+no:["Cita cancelada","El horario se libera para que otro cliente pueda reservarlo.","#ff453a"]};
+var bs=document.querySelectorAll(".qr button");
+bs.forEach(function(b){b.addEventListener("click",function(){
+bs.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+var s=S[b.dataset.s];
+document.getElementById("st").textContent=s[0];
+document.getElementById("msg").textContent=s[1];
+document.getElementById("dot").style.background=s[2];})});
+var D={s:{ing:"$6,150",tj:"$4,300",ef:"$1,850",cp:"15",tk:"$410",ca:"1",na:"0"},m:{ing:"$24,800",tj:"$17,300",ef:"$7,500",cp:"62",tk:"$400",ca:"4",na:"2"}};
+function dash(p){var d=D[p];document.querySelectorAll("[data-k]").forEach(function(e){e.textContent=d[e.dataset.k]})}
+var ts=document.querySelectorAll(".tabs button");
+ts.forEach(function(b){b.addEventListener("click",function(){ts.forEach(function(x){x.setAttribute("aria-pressed",x===b)});dash(b.dataset.p)})});
+dash("s");
+var v=document.getElementById("demo"),ph=document.getElementById("vph");
+if(v)v.addEventListener("loadedmetadata",function(){ph.style.display="none"});
+})();
+(function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;document.documentElement.classList.add("js");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll("section .wrap > *,.hero > *").forEach(function(e){e.classList.add("rv");io.observe(e)})})();</script>
+<style>
+#xg{position:fixed;left:0;right:0;top:64px;height:0;pointer-events:none;z-index:9}
+#xg canvas{position:absolute;left:0;top:-20px;width:100%;height:64px}
+#xg svg{position:absolute;left:0;top:0;overflow:visible}
+#xg,#xsnow{transition:opacity .35s,visibility .35s}#xg.xoff,#xsnow.xoff{opacity:0;visibility:hidden}
+#xg .xb{position:absolute;width:8px;height:12px;margin:-6px 0 0 -4px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:radial-gradient(circle at 40% 32%,#fff 0 10%,var(--b) 48%,color-mix(in srgb,var(--b) 70%,#000) 100%);box-shadow:0 0 9px 3px color-mix(in srgb,var(--b) 70%,transparent);transform:rotate(var(--a));animation:xgtw 1.9s ease-in-out infinite}
+#xg .xb::before{content:"";position:absolute;left:1px;top:-3px;width:5px;height:4px;border-radius:1px;background:#1e2a1e}
+@keyframes xgtw{0%,100%{opacity:1}50%{opacity:.45;box-shadow:0 0 2px 0 transparent}}
+#xg .xr{position:absolute;top:16px;width:6px;margin-left:-3px;transform-origin:top center;animation:xgsw 5s ease-in-out infinite}
+#xg .xr::before{content:"";position:absolute;left:1.5px;top:0;width:3px;height:var(--h);background:linear-gradient(90deg,#6e0812,#e02434 50%,#86101b);border-radius:2px}
+#xg .xr i{position:absolute;left:calc(3px - var(--r));top:calc(var(--h) + 6px);width:calc(2 * var(--r));height:calc(2 * var(--r));border-radius:50%;background:radial-gradient(circle at 31% 27%,rgba(255,255,255,.95) 0 4%,rgba(255,255,255,.45) 8%,transparent 15%),radial-gradient(circle at 45% 42%,var(--c1) 0%,var(--c2) 72%,var(--c3) 100%);box-shadow:inset -5px -7px 12px rgba(0,0,0,.35),inset 3px 4px 7px rgba(255,255,255,.25),0 7px 12px rgba(0,0,0,.3)}
+#xg .xr i::before{content:"";position:absolute;left:50%;top:-7px;width:11px;height:8px;margin-left:-5.5px;border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#7a5c1c,#f7e7aa 45%,#b48a2e 70%,#6e521a)}
+@keyframes xgsw{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+#xsnow{position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:8;overflow:hidden}
+#xsnow i{position:absolute;top:-24px;font-style:normal;line-height:1;color:#a9c7e8;text-shadow:0 0 4px rgba(255,255,255,.9);opacity:.8;animation:xsn linear infinite}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #xsnow i{color:#fff}}
+:root[data-theme="dark"] #xsnow i{color:#fff}
+@keyframes xsn{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),calc(100vh + 40px)) rotate(240deg)}}
+@media (prefers-reduced-motion:reduce){#xsnow{display:none}#xg .xb,#xg .xr{animation:none}}
+</style>
+<script>
+(function(){
+var d=new Date(),m=d.getMonth(),dy=d.getDate();if(!(m===11||(m===0&&dy<=6)))return;
+var nav=document.querySelector('nav');if(!nav)return;
+var g=document.createElement('div');g.id='xg';g.setAttribute('aria-hidden','true');document.body.appendChild(g);
+var sn=document.createElement('div');sn.id='xsnow';sn.setAttribute('aria-hidden','true');document.body.appendChild(sn);
+function snowTop(){var b=nav.getBoundingClientRect().bottom;g.style.top=b+'px';sn.style.top=(b+20)+'px'}
+function draw(){
+ var W=document.documentElement.clientWidth,rnd=Math.random,dpr=Math.min(2,window.devicePixelRatio||1),big=W>700,y0=20,T=big?1:.62;
+ var cv=document.createElement('canvas');cv.width=W*dpr;cv.height=64*dpr;var c=cv.getContext('2d');c.scale(dpr,dpr);c.lineCap='round';
+ c.strokeStyle='#3a2615';c.lineWidth=2.5;c.beginPath();c.moveTo(0,y0);c.lineTo(W,y0);c.stroke();
+ [[0,9,26,12,18,1.6],[1,7,22,22,28,1.4],[2,5,16,32,42,1.2]].forEach(function(L){for(var x=-10;x<W+10;x+=big?3:4){for(var j=0;j<L[1];j++){var a=rnd()*6.283,len=L[2]*(.55+rnd()*.6)*T;if(Math.sin(a)<0)len*=.42;var x0=x+(rnd()*10-5)*T,y1=y0+(rnd()*10-5)*T,ex=x0+Math.cos(a)*len,ey=y1+Math.sin(a)*len;
+  c.strokeStyle='hsl('+(128+rnd()*16|0)+','+(38+rnd()*22|0)+'%,'+(L[3]+rnd()*(L[4]-L[3])|0)+'%)';c.lineWidth=L[5];c.beginPath();c.moveTo(x0,y1);c.quadraticCurveTo((x0+ex)/2+(rnd()*4-2),(y1+ey)/2+(rnd()*4-2),ex,ey);c.stroke()}}});
+ var br=3.6*T;for(var x=150;x<W-60;x+=big?240:170){for(var k=0;k<3;k++){var bx=x+(rnd()*12-6)*T,by=y0+2+(rnd()*12-6)*T,gr=c.createRadialGradient(bx-1,by-1,.5,bx,by,br);gr.addColorStop(0,'#ff8a8a');gr.addColorStop(.5,'#d0121f');gr.addColorStop(1,'#6d0610');c.fillStyle=gr;c.beginPath();c.arc(bx,by,br,0,6.283);c.fill()}}
+ var cols=['#ff3b3b','#2f7dff','#ff5ec8','#ffd23f','#35d46a','#a66bff','#ff8a1f'],h='',n=0;
+ for(x=20;x<W-12;x+=big?34:30){h+='<span class="xb" style="left:'+x.toFixed(0)+'px;top:'+(rnd()*14-5).toFixed(0)+'px;--b:'+cols[n%7]+';--a:'+((rnd()*120-60)|0)+'deg;animation-delay:'+(-rnd()*1.9).toFixed(2)+'s"></span>';n++}
+ var bs=big?1:.55,bow=function(cx,cy){return '<g transform="translate('+cx+' '+cy+') scale('+bs+')"><path d="M-4 4L-26 62L-14 56L-7 68L5 8Z" fill="#8c0c19"/><path d="M4 4L22 60L11 55L4 66L-3 8Z" fill="#a80f1f"/><path d="M0 0C-20-30-54-26-47 2C-42 22-14 13 0 0Z" fill="url(#xgBow)"/><path d="M0 0C20-30 54-26 47 2C42 22 14 13 0 0Z" fill="url(#xgBow)"/><ellipse rx="9" ry="10" fill="#b3101f"/><ellipse cx="-2" cy="-3" rx="3.5" ry="3" fill="#ff7b88" opacity=".6"/></g>'},bxx=big?70:30;
+ h+='<svg width="'+W+'" height="1" aria-hidden="true"><defs><radialGradient id="xgBow" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff4a5c"/><stop offset=".55" stop-color="#c8102e"/><stop offset="1" stop-color="#7c0814"/></radialGradient></defs>'+bow(bxx,6)+bow(W-bxx,6)+'</svg>';
+ /* esferas solo en los márgenes, donde no hay contenido */
+ var K=[['#ff5a68','#b0101f','#3a0308'],['#fbe3a0','#b8861f','#4a3306'],['#7fb6ff','#1b4fb8','#071a40'],['#ffffff','#a8a8a8','#3a3a3a']],side=(W-1180)/2-20,pos=[];
+ if(side>=150){var s1=[side*.45+60,side*.85+40].filter(function(v){return v<side-10});s1.forEach(function(p){pos.push(p);pos.push(W-p)})}
+ pos.forEach(function(p,i){var r=big&&side>=150?16+Math.round(rnd()*9):10,l=Math.round(8+rnd()*(side>=150?30:8)),k=K[i%4];h+='<span class="xr" style="left:'+p.toFixed(0)+'px;--h:'+l+'px;--r:'+r+'px;--c1:'+k[0]+';--c2:'+k[1]+';--c3:'+k[2]+';animation-delay:'+(-rnd()*5).toFixed(2)+'s"><i></i></span>'});
+ g.innerHTML='';g.appendChild(cv);g.insertAdjacentHTML('beforeend',h);snowTop()}
+function snow(){var W=document.documentElement.clientWidth,N=W>700?30:14,f='❄❅❆',h='';for(var i=0;i<N;i++){var s=(10+Math.random()*12).toFixed(0);h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+s+'px;--dx:'+(Math.random()*80-40).toFixed(0)+'px;animation-duration:'+(10+Math.random()*12).toFixed(1)+'s;animation-delay:'+(-Math.random()*22).toFixed(1)+'s">'+f[i%3]+'</i>'}sn.innerHTML=h}
+var hx=document.getElementById('hx');function vis(){if(!hx)return;var off=hx.getBoundingClientRect().top>nav.getBoundingClientRect().bottom-30;g.classList.toggle('xoff',off);sn.classList.toggle('xoff',off)}
+draw();snow();vis();addEventListener('scroll',vis,{passive:true});var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){draw();snow()},200)});addEventListener('scroll',snowTop,{passive:true});
+})();
+</script>
+
+</body>
+</html>
